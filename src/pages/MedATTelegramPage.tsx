@@ -131,66 +131,9 @@ export default function MedATTelegramPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [scrollProgress, setScrollProgress] = useState<number>(0);
 
-  // SEO: Dynamic Meta Tags & Structured Data Injection
+  // Track page view & ensure Schema.org structured data without overriding RouteSeoManager meta
   useEffect(() => {
-    // 1. Page Title
-    const originalTitle = document.title;
-    document.title = "MedAT Telegram-Gruppe 2027 | MedATprep";
-
-    // 2. Meta Description
-    let metaDesc = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
-    const originalDesc = metaDesc ? metaDesc.getAttribute("content") : "";
-    const targetDesc =
-      "Du suchst eine MedAT Telegram-Gruppe für 2027? Tausche dich über MedAT-H, MedAT-Z und deine Vorbereitung aus und werde Teil der MedATprep Community.";
-
-    if (!metaDesc) {
-      metaDesc = document.createElement("meta");
-      metaDesc.name = "description";
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.setAttribute("content", targetDesc);
-
-    // 3. Canonical Link
-    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    const originalCanonical = canonical ? canonical.getAttribute("href") : "";
-    const targetCanonical = "https://medatprep.at/medat-telegram-gruppe";
-
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.rel = "canonical";
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute("href", targetCanonical);
-
-    // 4. Open Graph Tags
-    const ogTags: Record<string, string> = {
-      "og:title": "MedAT Telegram-Gruppe 2027 | MedATprep",
-      "og:description": targetDesc,
-      "og:url": targetCanonical,
-      "og:type": "website",
-      "og:locale": "de_AT",
-      "og:site_name": "MedAT Prep",
-      "og:image": "https://medatprep.at/og-image.png",
-    };
-
-    const ogElements: { el: HTMLMetaElement; created: boolean; originalContent: string | null }[] = [];
-    Object.entries(ogTags).forEach(([property, content]) => {
-      let el = document.querySelector(`meta[property="${property}"]`) as HTMLMetaElement | null;
-      let created = false;
-      let originalContent: string | null = null;
-      if (el) {
-        originalContent = el.getAttribute("content");
-      } else {
-        el = document.createElement("meta");
-        el.setAttribute("property", property);
-        document.head.appendChild(el);
-        created = true;
-      }
-      el.setAttribute("content", content);
-      ogElements.push({ el, created, originalContent });
-    });
-
-    // 5. JSON-LD Structured Data (WebPage, BreadcrumbList, FAQPage)
+    // JSON-LD Structured Data (WebPage, BreadcrumbList, FAQPage)
     const jsonLdData = {
       "@context": "https://schema.org",
       "@graph": [
@@ -198,8 +141,9 @@ export default function MedATTelegramPage() {
           "@type": "WebPage",
           "@id": "https://medatprep.at/medat-telegram-gruppe#webpage",
           "url": "https://medatprep.at/medat-telegram-gruppe",
-          "name": "MedAT Telegram-Gruppe 2027 | MedATprep",
-          "description": targetDesc,
+          "name": "MedAT Telegram-Gruppe 2027 | MedAT Prep",
+          "description":
+            "Tausche dich in der MedAT 2027 Telegram-Gruppe über MedAT-H, MedAT-Z, Fristen und Lernpartner aus.",
           "inLanguage": "de-AT",
           "isPartOf": {
             "@type": "WebSite",
@@ -267,20 +211,6 @@ export default function MedATTelegramPage() {
 
     // Cleanup on unmount
     return () => {
-      document.title = originalTitle;
-      if (metaDesc && originalDesc !== null) {
-        metaDesc.setAttribute("content", originalDesc);
-      }
-      if (canonical && originalCanonical !== null) {
-        canonical.setAttribute("href", originalCanonical);
-      }
-      ogElements.forEach(({ el, created, originalContent }) => {
-        if (created) {
-          el.remove();
-        } else if (originalContent !== null) {
-          el.setAttribute("content", originalContent);
-        }
-      });
       if (scriptTag) scriptTag.remove();
       window.removeEventListener("scroll", handleScroll);
     };

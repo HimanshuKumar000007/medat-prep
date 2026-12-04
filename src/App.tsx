@@ -31,6 +31,8 @@ import TVSEKPage from "./pages/TVSEKPage";
 import TesttagProtokollPage from "./pages/TesttagProtokollPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import MedATTelegramPage from "./pages/MedATTelegramPage";
+import MedATRechnerPage from "./pages/MedATRechnerPage";
+import EinstufungstestPage from "./pages/EinstufungstestPage";
 import { PracticeProvider, usePractice } from "./dashboard/practiceContext";
 import { isUserLoggedIn, track } from "./lib/core";
 import { LangBanner, LangProvider } from "./lib/i18n";
@@ -83,13 +85,6 @@ function Homepage() {
   if (isUpgradeReturn && loggedIn) {
     return <Navigate to="/app?upgraded=true" replace />;
   }
-
-  useEffect(() => {
-    if (!loggedIn) {
-      document.title =
-        "MedAT Prep — KI-gestützte Vorbereitung für den MedAT 2027 | MedUni Wien, Innsbruck, Graz, Linz";
-    }
-  }, [loggedIn]);
 
   /* Scroll-depth instrumentation: 25 / 50 / 75 / 100 % */
   useEffect(() => {
@@ -284,17 +279,8 @@ function GlobalEinstufungstestManager() {
     return () => window.removeEventListener("mprep:open-einstufungstest", handleOpen);
   }, []);
 
-  useEffect(() => {
-    if (location.pathname === "/einstufungstest") {
-      setIsOpen(true);
-    }
-  }, [location.pathname]);
-
   const handleClose = () => {
     setIsOpen(false);
-    if (location.pathname === "/einstufungstest") {
-      navigate("/", { replace: true });
-    }
   };
 
   return (
@@ -320,7 +306,10 @@ export default function App() {
           <GlobalEinstufungstestManager />
           <Routes>
             <Route path="/" element={<Homepage />} />
-            <Route path="/einstufungstest" element={<Homepage />} />
+            <Route path="/einstufungstest" element={<EinstufungstestPage />} />
+            <Route path="/medat-rechner" element={<MedATRechnerPage />} />
+            <Route path="/medat-punkte-rechner" element={<Navigate to="/medat-rechner" replace />} />
+            <Route path="/rechner" element={<Navigate to="/medat-rechner" replace />} />
             <Route path="/blog" element={<BlogPage />} />
             {/* MedAT Vorbereitung Pillar & Aliases */}
             <Route path="/medat-vorbereitung" element={<MedATVorbereitungGuidePage />} />

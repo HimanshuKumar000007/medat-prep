@@ -175,7 +175,6 @@ export default function AboutPage() {
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
 
   useEffect(() => {
-    document.title = "Über uns — MedAT Prep | Team, Mission & Didaktik (Wien)";
     window.scrollTo(0, 0);
     track("page_view", { page: "about_us" });
   }, []);
@@ -207,7 +206,7 @@ export default function AboutPage() {
 
           <div className="flex items-center gap-2.5 sm:gap-4">
             <Link
-              to="/contact"
+              to="/kontakt"
               className="hidden text-xs sm:text-sm font-semibold text-ink-2 hover:text-primary sm:inline-block"
             >
               Kontakt & Support
@@ -723,7 +722,7 @@ export default function AboutPage() {
 
               <div className="mt-8 pt-6 border-t border-line">
                 <Link
-                  to="/contact"
+                  to="/kontakt"
                   className="btn btn-primary w-full justify-center text-sm font-bold shadow-sm"
                 >
                   Zur Kontakt- & Support-Seite →

@@ -59,7 +59,7 @@ interface TvSekFaqItem {
 const TV_SEK_FAQS: TvSekFaqItem[] = [
   {
     q: "Wird Textverständnis auch im MedAT-Z (Zahnmedizin) geprüft?",
-    a: "Nein! Textverständnis (TV) ist ausschließlich Teil des MedAT-H (Humanmedizin, 10 % der Gesamtwertung). Im MedAT-Z wird dieser Block durch den Untertest 'Manuelle Fertigkeiten' (Draht biegen und Formen spiegeln) ersetzt, der dort 30 % des Gesamtscores ausmacht. Die Sozial-emotionalen Kompetenzen (SEK) mit 10 % werden hingegen in beiden Testversionen geprüft.",
+    a: "Nein! Textverständnis (TV) ist ausschließlich Teil des MedAT-H (Humanmedizin, 10 % der Gesamtwertung). Im MedAT-Z (Zahnmedizin) entfallen Textverständnis sowie der KFF-Untertest Implikationen erkennen; dafür zählen KFF 30 % und der Untertest Manuelle Fertigkeiten (Draht biegen und Formen spiegeln) 20 % des Gesamtscores. Die Sozial-emotionalen Kompetenzen (SEK) mit 10 % werden in beiden Testversionen geprüft.",
     category: "Textverständnis",
   },
   {
@@ -229,8 +229,6 @@ export default function TVSEKPage() {
 
   // Tracking
   useEffect(() => {
-    document.title =
-      "Textverständnis & SEK: Die unterschätzten 20 % für deinen Studienplatz | MedAT Prep";
     track("page_view", {
       page: "tv-sek-emotionen-textverstaendnis",
       topic: "tv_und_sek",
@@ -429,7 +427,7 @@ export default function TVSEKPage() {
                 <IconClock className="h-2.5 w-2.5 shrink-0" /> 6 Min. Lesezeit
               </span>
               <span className="rounded-md bg-paper-2 border border-line px-2 py-0.5 text-[8.5px] xs:text-[9.5px] font-semibold text-ink-3 inline-flex items-center gap-1">
-                <IconCalendar className="h-2.5 w-2.5 shrink-0" /> 12. Februar 2027
+                <IconCalendar className="h-2.5 w-2.5 shrink-0" /> 21. November 2026
               </span>
               <span className="rounded-md bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[8.5px] xs:text-[9.5px] font-bold text-emerald-800">
                 ✓ Validierte MedAT-Teststrategie
@@ -869,7 +867,7 @@ export default function TVSEKPage() {
                     <p className="text-[10px] font-bold uppercase tracking-wider text-primary">
                       1. Ebene
                     </p>
-                    <h4 className="text-xs font-bold text-ink">Präkonventionell</h4>
+                    <h3 className="text-xs font-bold text-ink">Präkonventionell</h3>
                     <p className="text-[10.5px] text-ink-3">
                       Orientierung an Strafe, Belohnung oder egoistischem Nutzen. Im MedAT strikt mit 0
                       Punkten bewertet.
@@ -880,7 +878,7 @@ export default function TVSEKPage() {
                     <p className="text-[10px] font-bold uppercase tracking-wider text-ink-2">
                       2. Ebene
                     </p>
-                    <h4 className="text-xs font-bold text-ink">Konventionell</h4>
+                    <h3 className="text-xs font-bold text-ink">Konventionell</h3>
                     <p className="text-[10.5px] text-ink-3">
                       Orientierung an Gesetzen, gesellschaftlichen Erwartungen und der Meinung von Kolleg:innen.
                       Mittlerer Score.
@@ -891,7 +889,7 @@ export default function TVSEKPage() {
                     <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">
                       3. Ebene (Ziel!)
                     </p>
-                    <h4 className="text-xs font-bold text-emerald-950">Postkonventionell</h4>
+                    <h3 className="text-xs font-bold text-emerald-950">Postkonventionell</h3>
                     <p className="text-[10.5px] text-emerald-900">
                       Orientierung an universellen Rechten, Patientenautonomie, Vertrauensschutz und
                       Menschenwürde. Höchste Punktzahl!
@@ -965,9 +963,9 @@ export default function TVSEKPage() {
                         <span className="text-[10px] font-bold uppercase text-primary">
                           Kohlberg-Einstufung:
                         </span>
-                        <h4 className="text-xs sm:text-sm font-bold text-ink">
+                        <h3 className="text-xs sm:text-sm font-bold text-ink">
                           {activeDilemmaOption.levelName}
-                        </h4>
+                        </h3>
                       </div>
                       <span
                         className={`self-start sm:self-auto rounded-md px-2 py-0.5 text-[10.5px] font-bold ${

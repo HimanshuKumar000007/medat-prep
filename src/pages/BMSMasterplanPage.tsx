@@ -301,8 +301,6 @@ export default function BMSMasterplanPage() {
 
   // Page view tracking
   useEffect(() => {
-    document.title =
-      "Der BMS-Masterplan: Biologie, Chemie, Physik & Mathematik meistern | MedAT Prep";
     track("page_view", {
       page: "bms-masterplan-vorbereitung",
       topic: "bms_masterplan",
@@ -523,7 +521,7 @@ export default function BMSMasterplanPage() {
                 <IconClock className="h-2.5 w-2.5 shrink-0" /> 7 Min. Lesezeit
               </span>
               <span className="rounded-md bg-paper-2 border border-line px-2 py-0.5 text-[8.5px] xs:text-[9.5px] font-semibold text-ink-3 inline-flex items-center gap-1">
-                <IconCalendar className="h-2.5 w-2.5 shrink-0" /> 5. Februar 2027
+                <IconCalendar className="h-2.5 w-2.5 shrink-0" /> 25. November 2026
               </span>
               <span className="rounded-md bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[8.5px] xs:text-[9.5px] font-bold text-emerald-800">
                 ✓ VMC-Stichwortkatalog 2027 validiert
@@ -1182,7 +1180,7 @@ export default function BMSMasterplanPage() {
                   <div className="rounded-2xl border border-line bg-paper p-4.5 shadow-2xs space-y-2">
                     <div className="flex items-center gap-2">
                       <span className="text-xl">🧠</span>
-                      <h4 className="text-xs sm:text-sm font-bold text-ink">Active Recall (Testing Effect)</h4>
+                      <h3 className="text-xs sm:text-sm font-bold text-ink">Active Recall (Testing Effect)</h3>
                     </div>
                     <p className="text-[11.5px] text-ink-3 leading-relaxed">
                       Lies nicht fünfmal die Funktionsweise des Aktionspotenzials durch. Schließe das Skript
@@ -1195,7 +1193,7 @@ export default function BMSMasterplanPage() {
                   <div className="rounded-2xl border border-line bg-paper p-4.5 shadow-2xs space-y-2">
                     <div className="flex items-center gap-2">
                       <span className="text-xl">📈</span>
-                      <h4 className="text-xs sm:text-sm font-bold text-ink">Spaced Repetition (Ebbinghaus)</h4>
+                      <h3 className="text-xs sm:text-sm font-bold text-ink">Spaced Repetition (Ebbinghaus)</h3>
                     </div>
                     <p className="text-[11.5px] text-ink-3 leading-relaxed">
                       Wiederhole schwierige Kapitel nicht täglich hintereinander, sondern in exponentiell

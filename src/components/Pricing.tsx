@@ -300,9 +300,9 @@ export default function Pricing() {
               <IconShield className="h-8 w-8" />
             </div>
             <div className="text-center sm:text-left space-y-1">
-              <h4 className="text-base sm:text-lg font-bold text-ink">
+              <h3 className="text-base sm:text-lg font-bold text-ink">
                 14 Tage 100 % Geld-zurück-Garantie — Null Risiko für dich
-              </h4>
+              </h3>
               <p className="text-xs sm:text-[13px] leading-relaxed text-ink-2">
                 Wir sind überzeugt davon, dass MedAT Prep die effektivste und fairste Vorbereitung auf den MedAT in Österreich ist.
                 Teste Premium volle 14 Tage. Solltest du nicht absolut begeistert sein, genügt eine kurze formlose E-Mail an{" "}

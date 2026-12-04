@@ -46,7 +46,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     subtitle: "Von Null auf 80%+ ohne 1.500 € Kurs: Fächeranalyse, 16-Wochen-Lernplan, Zeitmanagement und die 5 fatalen Fehler.",
     meta: "Flagship-Guide 2027 · 12 Min. Lesezeit",
     readTime: "12 Min.",
-    publishedDate: "1. Februar 2027",
+    publishedDate: "4. Dezember 2026",
     author: {
       name: "Dr. Maximilian Gruber",
       role: "MedAT-Cheftutor & Absolvent MedUni Wien",
@@ -109,7 +109,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     subtitle: "Frontalunterricht vs. smarte Lernsoftware: Der große Härtetest aller Vorbereitungsmethoden — und wie du mit MedAT Prep ab 0 € bestehst.",
     meta: "Methoden-Check · 10 Min. Lesezeit",
     readTime: "10 Min.",
-    publishedDate: "10. Februar 2027",
+    publishedDate: "3. Dezember 2026",
     author: {
       name: "Dr. Maximilian Gruber",
       role: "MedAT-Cheftutor & Absolvent MedUni Wien",
@@ -157,9 +157,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: "Termine & Quoten",
     title: "MedAT 2027: Alle Fristen, Gebühren und Termine im Überblick",
     subtitle: "Von der Internet-Anmeldung bis zum Testtag an den Medizinischen Universitäten Wien, Innsbruck, Graz und JKU Linz.",
-    meta: "Aktualisiert Jänner 2027 · 6 Min. Lesezeit",
+    meta: "Aktualisiert Dezember 2026 · 6 Min. Lesezeit",
     readTime: "6 Min.",
-    publishedDate: "15. Jänner 2027",
+    publishedDate: "4. Dezember 2026",
     author: {
       name: "Dr. Maximilian Gruber",
       role: "MedAT-Cheftutor & Absolvent MedUni Wien",
@@ -215,7 +215,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     subtitle: "40 % des Gesamtscores entfallen auf die kognitiven Fähigkeiten. Warum tägliches Systemtraining BMS-Pauken schlägt.",
     meta: "Strategie-Guide · 8 Min. Lesezeit",
     readTime: "8 Min.",
-    publishedDate: "20. Jänner 2027",
+    publishedDate: "2. Dezember 2026",
     author: {
       name: "Sophie Lindner, MSc",
       role: "Kognitionswissenschaftlerin & KFF-Trainerin",
@@ -265,7 +265,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     subtitle: "Österreicher-Quote, EU-Quote und Drittstaaten-Quote objektiv entschlüsselt mit historischen Grenzrängen.",
     meta: "Datenanalyse · 5 Min. Lesezeit",
     readTime: "5 Min.",
-    publishedDate: "28. Jänner 2027",
+    publishedDate: "29. November 2026",
     author: {
       name: "Dr. Maximilian Gruber",
       role: "MedAT-Cheftutor & Datenanalyst",
@@ -313,7 +313,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     subtitle: "So strukturierst du den VMC-Stichwortkatalog in 16 Wochen mit Spaced Repetition und Active Recall.",
     meta: "Leitfaden · 7 Min. Lesezeit",
     readTime: "7 Min.",
-    publishedDate: "5. Februar 2027",
+    publishedDate: "25. November 2026",
     author: {
       name: "Florian K., BSc",
       role: "BMS-Fachkoordinator Biochemie",
@@ -360,7 +360,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     subtitle: "So nutzt du die Scanning-Methode und das Konsistenz-Prinzip im sozialen Entscheiden.",
     meta: "Praxis-Guide · 6 Min. Lesezeit",
     readTime: "6 Min.",
-    publishedDate: "12. Februar 2027",
+    publishedDate: "21. November 2026",
     author: {
       name: "Dr. Maximilian Gruber",
       role: "MedAT-Cheftutor",
@@ -401,7 +401,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     subtitle: "Was in deinen transparenten Plastikbeutel gehört und wie du das Mittagstief in der 60-Minuten-Pause verhinderst.",
     meta: "Checkliste · 5 Min. Lesezeit",
     readTime: "5 Min.",
-    publishedDate: "24. Februar 2027",
+    publishedDate: "18. November 2026",
     author: {
       name: "Sophie Lindner, MSc",
       role: "Prüfungspsychologin",

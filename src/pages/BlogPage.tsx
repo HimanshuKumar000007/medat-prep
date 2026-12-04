@@ -56,41 +56,41 @@ export default function BlogPage() {
     });
   }, [selectedCategory, searchQuery]);
 
+  const resolveArticleHref = (slug: string): string => {
+    if (slug === "medat-vorbereitung" || slug === "medat-vorbereitung-guide" || slug === "der-medat") {
+      return "/medat-vorbereitung";
+    }
+    if (slug === "medat-kurs-vergleich" || slug === "beste-medat-vorbereitung") {
+      return "/medat-kurs-vergleich";
+    }
+    if (slug === "medat-telegram-gruppe" || slug === "telegram") {
+      return "/medat-telegram-gruppe";
+    }
+    if (slug === "medat-2027-termine-fristen") {
+      return "/medat-2027-termine-fristen";
+    }
+    if (slug === "kff-strategie-schnellste-punkte") {
+      return "/kff-strategie-schnellste-punkte";
+    }
+    if (slug === "quoten-bewerberzahlen-analyse") {
+      return "/quoten-bewerberzahlen-analyse";
+    }
+    if (slug === "bms-masterplan-vorbereitung") {
+      return "/bms-masterplan-vorbereitung";
+    }
+    if (slug === "tv-sek-emotionen-textverstaendnis") {
+      return "/tv-sek-emotionen-textverstaendnis";
+    }
+    if (slug === "testtag-protokoll-mentale-staerke") {
+      return "/testtag-protokoll-mentale-staerke";
+    }
+    return `/blog?article=${encodeURIComponent(slug)}`;
+  };
+
   const handleOpenArticle = (article: BlogArticle) => {
-    if (article.slug === "medat-vorbereitung" || article.slug === "medat-vorbereitung-guide" || article.slug === "der-medat") {
-      navigate("/der-medat");
-      return;
-    }
-    if (article.slug === "medat-kurs-vergleich" || article.slug === "beste-medat-vorbereitung") {
-      navigate("/medat-kurs-vergleich");
-      return;
-    }
-    if (article.slug === "medat-telegram-gruppe" || article.slug === "telegram") {
-      navigate("/medat-telegram-gruppe");
-      return;
-    }
-    if (article.slug === "medat-2027-termine-fristen") {
-      navigate("/medat-2027-termine-fristen");
-      return;
-    }
-    if (article.slug === "kff-strategie-schnellste-punkte") {
-      navigate("/kff-strategie-schnellste-punkte");
-      return;
-    }
-    if (article.slug === "quoten-bewerberzahlen-analyse") {
-      navigate("/quoten-bewerberzahlen-analyse");
-      return;
-    }
-    if (article.slug === "bms-masterplan-vorbereitung") {
-      navigate("/bms-masterplan-vorbereitung");
-      return;
-    }
-    if (article.slug === "tv-sek-emotionen-textverstaendnis") {
-      navigate("/tv-sek-emotionen-textverstaendnis");
-      return;
-    }
-    if (article.slug === "testtag-protokoll-mentale-staerke") {
-      navigate("/testtag-protokoll-mentale-staerke");
+    const href = resolveArticleHref(article.slug);
+    if (!href.startsWith("/blog?")) {
+      navigate(href);
       return;
     }
     setActiveArticle(article);
@@ -317,9 +317,15 @@ export default function BlogPage() {
                       </div>
 
                       {/* Title */}
-                      <h3 className="mt-4 text-[19px] sm:text-[20px] font-bold leading-snug text-ink transition-colors group-hover:text-primary">
-                        {art.title}
-                      </h3>
+                      <h2 className="mt-4 text-[19px] sm:text-[20px] font-bold leading-snug text-ink transition-colors group-hover:text-primary">
+                        <Link
+                          to={resolveArticleHref(art.slug)}
+                          onClick={(e) => e.stopPropagation()}
+                          className="hover:underline"
+                        >
+                          {art.title}
+                        </Link>
+                      </h2>
 
                       {/* Subtitle / Excerpt */}
                       <p className="mt-2.5 text-[13.5px] leading-relaxed text-ink-3 line-clamp-3">
@@ -354,10 +360,14 @@ export default function BlogPage() {
                         </div>
                       </div>
 
-                      <span className="inline-flex items-center gap-1 text-[12.5px] font-bold text-primary group-hover:translate-x-1 transition-transform">
+                      <Link
+                        to={resolveArticleHref(art.slug)}
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1 text-[12.5px] font-bold text-primary group-hover:translate-x-1 transition-transform"
+                      >
                         <span>Lesen</span>
                         <IconArrowRight className="h-3.5 w-3.5" />
-                      </span>
+                      </Link>
                     </div>
                   </article>
                 ))}
@@ -371,9 +381,9 @@ export default function BlogPage() {
               <span className="rounded-md bg-primary px-2.5 py-0.5 text-[10.5px] font-black uppercase tracking-wider text-paper">
                 Kostenloser MedAT Einstufungstest
               </span>
-              <h3 className="text-[22px] sm:text-[24px] font-bold text-ink">
+              <h2 className="text-[22px] sm:text-[24px] font-bold text-ink">
                 Finde heraus, wo du im Vergleich zur Konkurrenz stehst.
-              </h3>
+              </h2>
               <p className="text-[14px] text-ink-3 leading-relaxed">
                 24 repräsentative Originalfragen aus BMS, KFF, TV und SEK in 8–10 Minuten. Sofortige
                 Potenzialanalyse und persönlicher Lernplanempfehlung.
@@ -419,9 +429,9 @@ export default function BlogPage() {
             </div>
 
             {/* Title & Subtitle */}
-            <h1 id="article-title" className="mt-4 text-[24px] sm:text-[32px] font-bold text-ink leading-tight">
+            <h2 id="article-title" className="mt-4 text-[24px] sm:text-[32px] font-bold text-ink leading-tight">
               {activeArticle.title}
-            </h1>
+            </h2>
             <p className="mt-2 text-[15px] sm:text-[16px] text-ink-3 leading-relaxed">
               {activeArticle.subtitle}
             </p>
@@ -559,10 +569,10 @@ export default function BlogPage() {
 
             {/* Key Takeaways Box */}
             <div className="mt-6 rounded-2xl bg-paper-2 border border-line p-5 sm:p-6 space-y-3">
-              <h4 className="text-[13px] font-bold uppercase tracking-wider text-primary flex items-center gap-2">
+              <h3 className="text-[13px] font-bold uppercase tracking-wider text-primary flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-primary" />
                 Kernerkenntnisse auf einen Blick
-              </h4>
+              </h3>
               <ul className="space-y-2 text-[13.5px] text-ink-2">
                 {activeArticle.keyTakeaways.map((point, idx) => (
                   <li key={idx} className="flex items-start gap-2.5">
@@ -622,7 +632,7 @@ export default function BlogPage() {
             {/* Bottom CTA in Modal */}
             <div className="mt-8 rounded-2xl bg-night text-white p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
-                <h4 className="text-[16px] font-bold">Bereit, dein Wissen zu testen?</h4>
+                <h3 className="text-[16px] font-bold">Bereit, dein Wissen zu testen?</h3>
                 <p className="text-[12.5px] text-slate-300 mt-0.5">
                   Starte jetzt mit 200 kostenlosen MedAT-Aufgaben im Basis-Zugang.
                 </p>

@@ -30,7 +30,6 @@ export default function TermsPage() {
   const [copiedForm, setCopiedForm] = useState(false);
 
   useEffect(() => {
-    document.title = "AGB & Widerrufsbelehrung — MedAT Prep | KSchG & FAGG konform";
     window.scrollTo(0, 0);
     track("page_view", { page: "terms_and_cancellation" });
   }, []);
@@ -99,13 +98,13 @@ Datum: ______________
 
           <div className="flex items-center gap-2.5 sm:gap-4">
             <Link
-              to="/privacy"
+              to="/datenschutz"
               className="hidden text-xs sm:text-sm font-semibold text-ink-2 hover:text-primary sm:inline-block"
             >
               Datenschutz
             </Link>
             <Link
-              to="/contact"
+              to="/kontakt"
               className="hidden text-xs sm:text-sm font-semibold text-ink-2 hover:text-primary sm:inline-block"
             >
               Kontakt & Support
@@ -132,7 +131,7 @@ Datum: ______________
         <section className="relative border-b border-line bg-gradient-to-b from-paper to-paper-warm/40 py-12 sm:py-16 lg:py-20">
           <div className="wrap max-w-4xl text-center">
             <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary-subtle px-3.5 py-1 text-xs font-bold text-[#991B1B] shadow-sm">
-              <span>🇦🇹 KSchG & FAGG konform · Stand: Jänner 2027</span>
+              <span>🇦🇹 KSchG & FAGG konform · Stand: Dezember 2026</span>
             </div>
 
             <h1 className="display mt-5 text-[32px] xs:text-[38px] sm:text-[48px] leading-[1.08] text-ink">

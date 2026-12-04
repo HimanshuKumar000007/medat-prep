@@ -24,7 +24,6 @@ export default function DisclaimerPage() {
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   useEffect(() => {
-    document.title = "Haftungsausschluss & Unabhängigkeit (MedUni) — MedAT Prep";
     window.scrollTo(0, 0);
     track("page_view", { page: "disclaimer_meduni" });
   }, []);
@@ -63,13 +62,13 @@ export default function DisclaimerPage() {
 
           <div className="flex items-center gap-2.5 sm:gap-4">
             <Link
-              to="/about"
+              to="/ueber-uns"
               className="hidden text-xs sm:text-sm font-semibold text-ink-2 hover:text-primary sm:inline-block"
             >
               Über uns
             </Link>
             <Link
-              to="/contact"
+              to="/kontakt"
               className="hidden text-xs sm:text-sm font-semibold text-ink-2 hover:text-primary sm:inline-block"
             >
               Kontakt & Support

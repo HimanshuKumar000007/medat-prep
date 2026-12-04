@@ -46,6 +46,9 @@
     { "source": "/medat-telegram", "destination": "/medat-telegram-gruppe", "permanent": true },
     { "source": "/medat-community", "destination": "/medat-telegram-gruppe", "permanent": true },
 
+    { "source": "/medat-punkte-rechner", "destination": "/medat-rechner", "permanent": true },
+    { "source": "/rechner", "destination": "/medat-rechner", "permanent": true },
+
     { "source": "/about", "destination": "/ueber-uns", "permanent": true },
     { "source": "/contact", "destination": "/kontakt", "permanent": true },
     { "source": "/privacy", "destination": "/datenschutz", "permanent": true },
@@ -70,7 +73,7 @@
     },
     {
       "source": "/((?!api/|sitemap\\.xml|robots\\.txt).*)",
-      "destination": "/index.html"
+      "destination": "/"
     }
   ]
 }

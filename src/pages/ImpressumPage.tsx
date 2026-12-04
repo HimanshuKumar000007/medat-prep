@@ -25,7 +25,6 @@ export default function ImpressumPage() {
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   useEffect(() => {
-    document.title = "Impressum & Offenlegung (§ 5 ECG) — MedAT Prep Wien";
     window.scrollTo(0, 0);
     track("page_view", { page: "impressum" });
   }, []);
@@ -64,13 +63,13 @@ export default function ImpressumPage() {
 
           <div className="flex items-center gap-2.5 sm:gap-4">
             <Link
-              to="/about"
+              to="/ueber-uns"
               className="hidden text-xs sm:text-sm font-semibold text-ink-2 hover:text-primary sm:inline-block"
             >
               Über uns
             </Link>
             <Link
-              to="/contact"
+              to="/kontakt"
               className="hidden text-xs sm:text-sm font-semibold text-ink-2 hover:text-primary sm:inline-block"
             >
               Kontakt & Support

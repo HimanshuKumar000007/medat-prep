@@ -228,35 +228,36 @@ type FooterColumn = {
 
 const FOOTER_COLS: FooterColumn[] = [
   {
-    title: "Produkt",
+    title: "Vorbereitung",
     links: [
-      { label: "Über den MedAT", href: "ueber-medat" },
-      { label: "Lernplan & Methoden", href: "lernplan" },
-      { label: "Übungsfragen & BMS", href: "uebungsfragen" },
-      { label: "Probetests & Simulation", href: "probetests" },
-      { label: "Preise & Tarife", href: "preise" },
+      { label: "MedAT 2027 Leitfaden", href: "/medat-vorbereitung" },
+      { label: "MedAT Punkterechner", href: "/medat-rechner", badge: "Neu" },
+      { label: "Gratis Einstufungstest", href: "/einstufungstest" },
+      { label: "BMS-Masterplan", href: "/bms-masterplan-vorbereitung" },
+      { label: "KFF-Systemtraining", href: "/kff-strategie-schnellste-punkte" },
+      { label: "Textverständnis & SEK", href: "/tv-sek-emotionen-textverstaendnis" },
     ],
   },
   {
-    title: "Ressourcen",
+    title: "Ratgeber & Daten",
     links: [
-      { label: "Telegram-Gruppe 2027", href: "medat-telegram-gruppe", badge: "Community" },
-      { label: "Lernplan erstellen (Gratis)", href: "uebungsfragen" },
-      { label: "Blog & Wissens-Hub", href: "blog" },
-      { label: "FAQ & Antworten", href: "faq" },
-      { label: "Termine & Countdown", href: "countdown" },
-      { label: "Quoten & Kontingente", href: "quoten" },
+      { label: "Termine & Fristen 2027", href: "/medat-2027-termine-fristen" },
+      { label: "Quoten & Bewerberzahlen", href: "/quoten-bewerberzahlen-analyse" },
+      { label: "Vorbereitungskurs-Vergleich", href: "/medat-kurs-vergleich" },
+      { label: "Testtag-Protokoll", href: "/testtag-protokoll-mentale-staerke" },
+      { label: "Telegram-Gruppe 2027", href: "/medat-telegram-gruppe", badge: "Community" },
+      { label: "Blog & Wissens-Hub", href: "/blog" },
     ],
   },
   {
     title: "Recht & Vertrauen",
     links: [
-      { label: "Über uns (Team & Mission)", href: "about", badge: "Wien" },
-      { label: "Kontakt & Support", href: "contact", badge: "< 4h" },
-      { label: "Datenschutz (DSGVO)", href: "privacy", badge: "100%" },
-      { label: "AGB & Widerruf", href: "terms", badge: "FAGG" },
-      { label: "Haftungsausschluss (MedUni)", href: "disclaimer" },
-      { label: "Impressum (§ 5 ECG)", href: "impressum" },
+      { label: "Über uns (Team & Mission)", href: "/ueber-uns", badge: "Wien" },
+      { label: "Kontakt & Support", href: "/kontakt", badge: "< 4h" },
+      { label: "Datenschutz (DSGVO)", href: "/datenschutz", badge: "100%" },
+      { label: "AGB & Widerruf", href: "/agb", badge: "FAGG" },
+      { label: "Haftungsausschluss (MedUni)", href: "/haftungsausschluss" },
+      { label: "Impressum (§ 5 ECG)", href: "/impressum" },
     ],
   },
 ];
@@ -389,10 +390,10 @@ export function Footer() {
 
           <div className="mt-4 sm:mt-5 flex flex-wrap items-center gap-2">
             <a
-              href="/about"
+              href="/ueber-uns"
               onClick={(e) => {
                 e.preventDefault();
-                navigate("/about");
+                navigate("/ueber-uns");
               }}
               className="inline-flex items-center gap-1.5 rounded-lg border border-night-2 bg-night-2/60 px-3 py-1.5 text-[12px] font-semibold text-slate-300 transition-colors hover:border-slate-600 hover:text-paper"
             >
@@ -400,10 +401,10 @@ export function Footer() {
               <span className="text-slate-500">→</span>
             </a>
             <a
-              href="/contact"
+              href="/kontakt"
               onClick={(e) => {
                 e.preventDefault();
-                navigate("/contact");
+                navigate("/kontakt");
               }}
               className="inline-flex items-center gap-1.5 rounded-lg border border-night-2 bg-night-2/60 px-3 py-1.5 text-[12px] font-semibold text-slate-300 transition-colors hover:border-slate-600 hover:text-paper"
             >
@@ -432,36 +433,31 @@ export function Footer() {
                           </span>
                         )}
                       </button>
-                    ) : (
-                      <a
-                        href={
-                          l.href?.startsWith("/")
-                            ? l.href
-                            : ["about", "blog", "contact", "kontakt", "privacy", "datenschutz", "terms", "agb", "widerruf", "cancellation", "disclaimer", "haftungsausschluss", "impressum", "imprint", "medat-telegram-gruppe"].includes(l.href)
-                            ? `/${l.href}`
-                            : `#${l.href}`
-                        }
-                        onClick={(e) => {
-                          const routeNames = ["about", "blog", "contact", "kontakt", "privacy", "datenschutz", "terms", "agb", "widerruf", "cancellation", "disclaimer", "haftungsausschluss", "impressum", "imprint", "medat-telegram-gruppe"];
-                          if (l.href?.startsWith("/") || routeNames.includes(l.href)) {
+                    ) : (() => {
+                      const rawHref = l.href ?? "";
+                      const routeHref = rawHref.startsWith("/") ? rawHref : `#${rawHref}`;
+                      return (
+                        <a
+                          href={routeHref}
+                          onClick={(e) => {
                             e.preventDefault();
-                            const path = l.href.startsWith("/") ? l.href : `/${l.href}`;
-                            navigate(path);
-                          } else if (l.href) {
-                            e.preventDefault();
-                            scrollToId(l.href);
-                          }
-                        }}
-                        className="group flex items-center gap-1.5 text-left text-[13px] sm:text-[14px] font-medium text-slate-400 transition-colors duration-200 hover:text-paper"
-                      >
-                        <span>{l.label}</span>
-                        {l.badge && (
-                          <span className="rounded bg-primary/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#F87171]">
-                            {l.badge}
-                          </span>
-                        )}
-                      </a>
-                    )}
+                            if (rawHref.startsWith("/")) {
+                              navigate(rawHref);
+                            } else if (rawHref) {
+                              scrollToId(rawHref);
+                            }
+                          }}
+                          className="group flex items-center gap-1.5 text-left text-[13px] sm:text-[14px] font-medium text-slate-400 transition-colors duration-200 hover:text-paper"
+                        >
+                          <span>{l.label}</span>
+                          {l.badge && (
+                            <span className="rounded bg-primary/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#F87171]">
+                              {l.badge}
+                            </span>
+                          )}
+                        </a>
+                      );
+                    })()}
                   </li>
                 ))}
               </ul>
@@ -480,10 +476,10 @@ export function Footer() {
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <a
-              href="/terms"
+              href="/agb"
               onClick={(e) => {
                 e.preventDefault();
-                navigate("/terms");
+                navigate("/agb");
               }}
               className="text-slate-400 hover:text-paper underline-offset-2 hover:underline text-left"
             >
@@ -491,10 +487,10 @@ export function Footer() {
             </a>
             <span className="text-slate-700 hidden sm:inline">·</span>
             <a
-              href="/privacy"
+              href="/datenschutz"
               onClick={(e) => {
                 e.preventDefault();
-                navigate("/privacy");
+                navigate("/datenschutz");
               }}
               className="text-slate-400 hover:text-paper underline-offset-2 hover:underline text-left"
             >
@@ -502,10 +498,10 @@ export function Footer() {
             </a>
             <span className="text-slate-700 hidden sm:inline">·</span>
             <a
-              href="/disclaimer"
+              href="/haftungsausschluss"
               onClick={(e) => {
                 e.preventDefault();
-                navigate("/disclaimer");
+                navigate("/haftungsausschluss");
               }}
               className="text-slate-400 hover:text-paper underline-offset-2 hover:underline text-left"
             >

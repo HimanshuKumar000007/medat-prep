@@ -62,7 +62,7 @@ interface FaqItem {
 const VORBEREITUNG_FAQS: FaqItem[] = [
   {
     q: "Wie läuft der MedAT ab und welche Untertests hat er?",
-    a: "Der MedAT ist ein ganztägiger schriftlicher Aufnahmetest (ca. 07:30 bis 16:30 Uhr mit 60 Min. Mittagspause). Beim MedAT-H (Humanmedizin) gibt es vier große Testblöcke: 1. BMS (Basiskenntnistest, 40 %): 94 Fragen in 75 Min. (Biologie 40, Chemie 24, Physik 18, Mathematik 12). 2. KFF (Kognitive Fähigkeiten, 40 %): 5 Untertests mit strengem Takt (Figuren zusammensetzen 15 Min., Zahlenfolgen 15 Min., Wortflüssigkeit 20 Min., Gedächtnis & Merkfähigkeit 25+15 Min., Implikationen erkennen 10 Min.). 3. Textverständnis (10 %): 12 Fragen zu 4 Fachtexten in 35 Min. 4. SEK (10 %): Emotionen regulieren (ER), Emotionen erkennen (EE) und Soziales Entscheiden (SE) in ca. 30 Min. Beim MedAT-Z (Zahnmedizin) entfallen TV und Teile der SEK; stattdessen prüfen Manuelle Fertigkeiten (30 %) das Drahtbiegen und Formen spiegeln.",
+    a: "Der MedAT ist ein ganztägiger schriftlicher Aufnahmetest (ca. 07:30 bis 16:30 Uhr mit 60 Min. Mittagspause). Beim MedAT-H (Humanmedizin) gibt es vier große Testblöcke: 1. BMS (Basiskenntnistest, 40 %): 94 Fragen in 75 Min. (Biologie 40, Chemie 24, Physik 18, Mathematik 12). 2. KFF (Kognitive Fähigkeiten, 40 %): 5 Untertests mit strengem Takt (Figuren zusammensetzen 20 Min., Zahlenfolgen 15 Min., Wortflüssigkeit 20 Min., Gedächtnis & Merkfähigkeit 8+15 Min., Implikationen erkennen 10 Min.). 3. Textverständnis (10 %): 12 Fragen zu Fachtexten in 35 Min. 4. SEK (10 %): Emotionen regulieren (ER), Emotionen erkennen (EE) und Soziales Entscheiden (SE). Beim MedAT-Z (Zahnmedizin) entfallen Textverständnis und Implikationen erkennen; die Gewichtung lautet BMS 40 %, KFF 30 %, Manuelle Fertigkeiten (20 %, Drahtbiegen und Formen spiegeln) und SEK 10 %.",
     category: "Allgemein",
   },
   {
@@ -356,10 +356,8 @@ export default function MedATVorbereitungGuidePage() {
   const [faqCategory, setFaqCategory] = useState<string>("Alle");
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 
-  // Page View Tracking & SEO Page Title
+  // Page View Tracking
   useEffect(() => {
-    document.title =
-      "MedAT Vorbereitung 2027: Der ultimative Leitfaden zum Studienplatz | MedAT Prep";
     track("page_view", {
       page: "medat-vorbereitung-guide",
       topic: "medat_vorbereitung_flagship",
@@ -932,7 +930,7 @@ export default function MedATVorbereitungGuidePage() {
                   <div className="flex items-start gap-3">
                     <span className="text-xl">💡</span>
                     <div>
-                      <h4 className="text-sm font-bold">Der Mythos des 95-%-Scores</h4>
+                      <h3 className="text-sm font-bold">Der Mythos des 95-%-Scores</h3>
                       <p className="mt-1 text-xs sm:text-sm text-amber-900 leading-relaxed">
                         Niemand muss im MedAT 95 % oder 100 % der Fragen richtig beantworten! In fast allen Jahrgängen
                         reichte in der Österreicher-Quote ein Gesamtergebnis von <strong>78 bis 80 %</strong>, und selbst in der
@@ -1207,7 +1205,7 @@ export default function MedATVorbereitungGuidePage() {
                   <div className="flex items-center gap-3">
                     <span className="text-2xl shrink-0">💬</span>
                     <div>
-                      <h4 className="text-sm font-bold text-ink">Lerne gemeinsam in der MedAT Telegram-Gruppe 2027</h4>
+                      <h3 className="text-sm font-bold text-ink">Lerne gemeinsam in der MedAT Telegram-Gruppe 2027</h3>
                       <p className="text-xs text-ink-3">Tausche dich mit Mitbewerber:innen über Lernstrategien, knifflige Fachfragen und Erfahrungen aus.</p>
                     </div>
                   </div>
@@ -1644,30 +1642,51 @@ export default function MedATVorbereitungGuidePage() {
 
               {/* Internal Linking & Next Steps */}
               <div className="border-t border-line pt-8 space-y-4">
-                <h4 className="text-sm font-bold uppercase tracking-wider text-ink-4">
-                  Weitere vertiefende Leitfäden im Wissens-Hub:
-                </h4>
+                <h3 className="text-sm font-bold uppercase tracking-wider text-ink-4">
+                  Weitere vertiefende Leitfäden & Tools im Wissens-Hub:
+                </h3>
                 <div className="grid gap-3 sm:grid-cols-3 text-xs">
                   <Link
-                    to="/bms-masterplan"
+                    to="/bms-masterplan-vorbereitung"
                     className="rounded-xl border border-line bg-paper p-3.5 hover:border-primary/50 transition-colors"
                   >
                     <span className="font-bold text-ink block">Der BMS-Masterplan</span>
                     <span className="text-ink-3 mt-1 block">Bio, Chemie, Physik & Mathe im 16-Wochen-Plan</span>
                   </Link>
                   <Link
-                    to="/kff-strategie"
+                    to="/kff-strategie-schnellste-punkte"
                     className="rounded-xl border border-line bg-paper p-3.5 hover:border-primary/50 transition-colors"
                   >
                     <span className="font-bold text-ink block">KFF-Systemtraining</span>
                     <span className="text-ink-3 mt-1 block">Zahlenfolgen, Loci-Methode & Figuren</span>
                   </Link>
                   <Link
-                    to="/medat-2027-termine"
+                    to="/medat-2027-termine-fristen"
                     className="rounded-xl border border-line bg-paper p-3.5 hover:border-primary/50 transition-colors"
                   >
                     <span className="font-bold text-ink block">Termine & Fristen 2027</span>
                     <span className="text-ink-3 mt-1 block">Alle Deadlines und Kostenbeitrags-Details</span>
+                  </Link>
+                  <Link
+                    to="/medat-rechner"
+                    className="rounded-xl border border-line bg-paper p-3.5 hover:border-primary/50 transition-colors"
+                  >
+                    <span className="font-bold text-ink block">MedAT Punkterechner</span>
+                    <span className="text-ink-3 mt-1 block">Gesamtscore & Cut-off-Abstand berechnen</span>
+                  </Link>
+                  <Link
+                    to="/tv-sek-emotionen-textverstaendnis"
+                    className="rounded-xl border border-line bg-paper p-3.5 hover:border-primary/50 transition-colors"
+                  >
+                    <span className="font-bold text-ink block">TV & SEK Strategie</span>
+                    <span className="text-ink-3 mt-1 block">Die unterschätzten 20 % für den Studienplatz</span>
+                  </Link>
+                  <Link
+                    to="/quoten-bewerberzahlen-analyse"
+                    className="rounded-xl border border-line bg-paper p-3.5 hover:border-primary/50 transition-colors"
+                  >
+                    <span className="font-bold text-ink block">Quoten & Grenzränge</span>
+                    <span className="text-ink-3 mt-1 block">AT-, EU- und Nicht-EU-Quoten im Vergleich</span>
                   </Link>
                 </div>
               </div>

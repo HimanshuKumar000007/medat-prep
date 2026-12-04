@@ -301,7 +301,7 @@ export default function LegalTrustModal({
                   </h3>
                 </div>
 
-                <p className="text-xs text-ink-4">Stand: Jänner 2027 · Gültig für alle Dienste unter medatprep.at</p>
+                <p className="text-xs text-ink-4">Stand: Dezember 2026 · Gültig für alle Dienste unter medatprep.at</p>
 
                 <div className="p-3.5 rounded-xl bg-paper-2 border border-line space-y-1">
                   <p className="text-xs font-bold uppercase text-ink-3 tracking-wide">1. Verantwortliche Stelle</p>
@@ -381,7 +381,7 @@ export default function LegalTrustModal({
                   </h3>
                 </div>
 
-                <p className="text-xs text-ink-4">Stand: Jänner 2027 · Es gilt österreichisches Recht unter Ausschluss des UN-Kaufrechts.</p>
+                <p className="text-xs text-ink-4">Stand: Dezember 2026 · Es gilt österreichisches Recht unter Ausschluss des UN-Kaufrechts.</p>
 
                 <div className="p-4 rounded-xl border border-primary/25 bg-primary-subtle text-ink space-y-2">
                   <p className="font-bold text-sm text-[#991B1B]">

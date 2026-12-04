@@ -433,8 +433,6 @@ export default function QuotenAnalysePage() {
 
   // Track page view
   useEffect(() => {
-    document.title =
-      "16.880 Anmeldungen, 1.950 Plätze: Was die Quoten wirklich bedeuten | MedAT Prep";
     track("page_view", {
       page: "quoten-bewerberzahlen-analyse",
       topic: "quoten_und_grenzraenge",
@@ -755,7 +753,7 @@ export default function QuotenAnalysePage() {
                 <IconClock className="h-2.5 w-2.5 shrink-0" /> 6 Min. Lesezeit
               </span>
               <span className="rounded-md bg-paper-2 border border-line px-2 py-0.5 text-[8.5px] xs:text-[9.5px] font-semibold text-ink-3 inline-flex items-center gap-1">
-                <IconCalendar className="h-2.5 w-2.5 shrink-0" /> 28. Jänner 2027
+                <IconCalendar className="h-2.5 w-2.5 shrink-0" /> 29. November 2026
               </span>
               <span className="rounded-md bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[8.5px] xs:text-[9.5px] font-bold text-emerald-800">
                 ✓ § 71b Universitätsgesetz 2002 konform
@@ -1619,9 +1617,9 @@ export default function QuotenAnalysePage() {
                         <span className="text-[10px] font-bold uppercase tracking-wider text-primary">
                           {phase.step}
                         </span>
-                        <h4 className="text-xs sm:text-sm font-bold text-ink mt-0.5">
+                        <h3 className="text-xs sm:text-sm font-bold text-ink mt-0.5">
                           {phase.title}
-                        </h4>
+                        </h3>
                         <p className="text-[11.5px] text-ink-3 mt-1 leading-relaxed">
                           {phase.desc}
                         </p>
@@ -1654,7 +1652,7 @@ export default function QuotenAnalysePage() {
                       className="rounded-2xl border border-line bg-paper p-4 shadow-2xs space-y-2"
                     >
                       <div className="flex items-center justify-between">
-                        <h4 className="text-xs sm:text-sm font-bold text-ink">{uni.name}</h4>
+                        <h3 className="text-xs sm:text-sm font-bold text-ink">{uni.name}</h3>
                         <span className="rounded bg-paper-3 px-2 py-0.5 text-[10px] font-bold text-primary">
                           {uni.seatsTotal} Plätze
                         </span>

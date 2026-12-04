@@ -14,7 +14,7 @@ const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
   <!-- Core Landing & Educational Platform -->
   <url>
     <loc>https://medatprep.at/</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -22,38 +22,46 @@ const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
   <!-- Free Diagnostic Test (Einstufungstest) -->
   <url>
     <loc>https://medatprep.at/einstufungstest</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
+    <priority>0.98</priority>
+  </url>
+
+  <!-- Interactive MedAT Score & Percentile Calculator -->
+  <url>
+    <loc>https://medatprep.at/medat-rechner</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.98</priority>
   </url>
 
   <!-- High-Intent SEO Guides & Articles (MedAT 2027) -->
   <url>
     <loc>https://medatprep.at/medat-vorbereitung</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
     <loc>https://medatprep.at/medat-kurs-vergleich</loc>
-    <lastmod>2026-10-29</lastmod>
-    <changefreq>daily</changefreq>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
 
   <!-- Community & Telegram Hub -->
   <url>
     <loc>https://medatprep.at/medat-telegram-gruppe</loc>
-    <lastmod>2026-10-29</lastmod>
-    <changefreq>daily</changefreq>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
 
   <!-- Knowledge Hub & Strategy Blog -->
   <url>
     <loc>https://medatprep.at/blog</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -61,42 +69,42 @@ const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
   <!-- High-Intent SEO Articles (MedAT 2027) -->
   <url>
     <loc>https://medatprep.at/medat-2027-termine-fristen</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
     <loc>https://medatprep.at/kff-strategie-schnellste-punkte</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
     <loc>https://medatprep.at/quoten-bewerberzahlen-analyse</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://medatprep.at/bms-masterplan-vorbereitung</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://medatprep.at/tv-sek-emotionen-textverstaendnis</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://medatprep.at/testtag-protokoll-mentale-staerke</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>

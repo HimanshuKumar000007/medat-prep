@@ -6,7 +6,7 @@
   <!-- Core Landing & Educational Platform -->
   <url>
     <loc>https://medatprep.at/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -14,8 +14,16 @@
   <!-- Free Diagnostic Test (Einstufungstest) -->
   <url>
     <loc>https://medatprep.at/einstufungstest</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
+    <priority>0.98</priority>
+  </url>
+
+  <!-- Interactive MedAT Score & Percentile Calculator -->
+  <url>
+    <loc>https://medatprep.at/medat-rechner</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.98</priority>
   </url>
 

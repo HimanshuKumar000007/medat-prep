@@ -64,20 +64,24 @@ export const MODULES_H: ExamModule[] = [
 
 export const MODULES_Z: ExamModule[] = [
   MODULES_H[0],
-  MODULES_H[1],
-  MODULES_H[2],
+  {
+    ...MODULES_H[1],
+    weight: 30,
+    topics: ["Figuren zusammensetzen", "Gedächtnis & Merkfähigkeit", "Zahlenfolgen", "Wortflüssigkeit"],
+  },
   {
     id: "mf",
     code: "MF",
     name: "Manuelle Fertigkeiten",
-    weight: 10,
+    weight: 20,
     barColor: "var(--color-sek)",
     accent: "#8B5CF6",
     accentSubtle: "#F5F3FF",
-    desc: "Drahtbiegen und Formen spiegeln: Feinmotorik unter Beobachtung — mit Checklisten trainierbar.",
+    desc: "Drahtbiegen und Formen spiegeln: Feinmotorik unter Zeitdruck — präzise mit Schablonen trainierbar.",
     topics: ["Drahtbiegen", "Formen spiegeln"],
     icon: "wire",
   },
+  MODULES_H[3],
 ];
 
 export const TICKER_ITEMS = [
@@ -152,7 +156,7 @@ export const ARTICLES: Article[] = [
     index: "01",
     category: "Termine",
     title: "MedAT 2027: Alle Fristen, Gebühren und Termine im Überblick",
-    meta: "Aktualisiert Jänner 2027 · 6 Min. Lesezeit",
+    meta: "Aktualisiert Dezember 2026 · 6 Min. Lesezeit",
     summary:
       "Internet-Anmeldung voraussichtlich von 1. bis 31. März 2027, Testtag voraussichtlich am Freitag, 9. Juli 2027, Teilnahmegebühr 110 €. Wichtig: Die Anmeldung ist nur mit gültigem Lichtbildausweis und rechtzeitiger Zahlung vollständig — erfahrungsgemäß brechen 4–6 % der Anmeldungen an Formalfehlern.",
   },
@@ -304,10 +308,10 @@ export const DROPDOWN_ITEMS = [
 ];
 
 export const NAV_LINKS = [
-  { label: "Lernplan", href: "#lernplan" },
-  { label: "Übungsfragen", href: "#uebungsfragen" },
-  { label: "Probetests", href: "#probetests" },
+  { label: "MedAT-Guide", href: "/medat-vorbereitung" },
+  { label: "MedAT-Rechner", href: "/medat-rechner" },
+  { label: "Einstufungstest", href: "/einstufungstest" },
   { label: "Blog", href: "/blog" },
-  { label: "Über uns", href: "/about" },
-  { label: "Kontakt", href: "/contact" },
+  { label: "Über uns", href: "/ueber-uns" },
+  { label: "Kontakt", href: "/kontakt" },
 ];

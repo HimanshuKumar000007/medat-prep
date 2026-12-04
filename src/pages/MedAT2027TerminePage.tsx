@@ -432,7 +432,6 @@ export default function MedAT2027TerminePage() {
 
   // Track page view and setup scroll handler
   useEffect(() => {
-    document.title = "MedAT 2027 Fristen, Termine & Gebühren — Offizieller Leitfaden | MedAT Prep Wien";
     window.scrollTo(0, 0);
     track("page_view", { page: "medat-2027-termine-premium" });
 
@@ -631,7 +630,7 @@ export default function MedAT2027TerminePage() {
                 <IconClock className="h-2.5 w-2.5 shrink-0" /> 6 Min. Lesezeit
               </span>
               <span className="rounded-md bg-paper-2 border border-line px-2 py-0.5 text-[8.5px] xs:text-[9.5px] font-semibold text-ink-3 inline-flex items-center gap-1">
-                <IconCalendar className="h-2.5 w-2.5 shrink-0" /> 15. Jänner 2027
+                <IconCalendar className="h-2.5 w-2.5 shrink-0" /> 4. Dezember 2026
               </span>
               <span className="rounded-md bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[8.5px] xs:text-[9.5px] font-bold text-emerald-800">
                 ✓ Redaktionell verifiziert
@@ -1047,7 +1046,7 @@ export default function MedAT2027TerminePage() {
                         Empfohlen
                       </span>
                       <p className="text-xl sm:text-2xl">💳</p>
-                      <h4 className="font-bold text-ink text-[14px] sm:text-[15px]">Kreditkarte</h4>
+                      <h3 className="font-bold text-ink text-[14px] sm:text-[15px]">Kreditkarte</h3>
                       <p className="text-[11.5px] sm:text-xs text-ink-2 leading-relaxed">
                         Visa / Mastercard / Diners. Sofortige Echtzeit-Verbuchung und direkte Freischaltung des Zulassungsstatus.
                       </p>
@@ -1059,7 +1058,7 @@ export default function MedAT2027TerminePage() {
                         Empfohlen
                       </span>
                       <p className="text-xl sm:text-2xl">🏦</p>
-                      <h4 className="font-bold text-ink text-[14px] sm:text-[15px]">EPS-Überweisung</h4>
+                      <h3 className="font-bold text-ink text-[14px] sm:text-[15px]">EPS-Überweisung</h3>
                       <p className="text-[11.5px] sm:text-xs text-ink-2 leading-relaxed">
                         Österreichischer Standard für Online-Banking. Automatische Übertragung aller Referenzdaten ohne Tippfehler.
                       </p>
@@ -1068,7 +1067,7 @@ export default function MedAT2027TerminePage() {
 
                     <div className="rounded-xl sm:rounded-2xl border border-amber-300 bg-amber-50/50 p-4 sm:p-5 space-y-1.5 sm:space-y-2">
                       <p className="text-xl sm:text-2xl">📨</p>
-                      <h4 className="font-bold text-ink text-[14px] sm:text-[15px]">Banküberweisung (SEPA)</h4>
+                      <h3 className="font-bold text-ink text-[14px] sm:text-[15px]">Banküberweisung (SEPA)</h3>
                       <p className="text-[11.5px] sm:text-xs text-ink-2 leading-relaxed">
                         Manuelle IBAN-Überweisung. Erfordert penible Eingabe der Bearbeitungsnummer im Verwendungszweck.
                       </p>
@@ -1219,9 +1218,9 @@ export default function MedAT2027TerminePage() {
 
                   {/* Interactive Quota Calculator */}
                   <div className="rounded-2xl sm:rounded-3xl border border-line bg-paper p-4 sm:p-8 space-y-4 sm:space-y-6 shadow-xs">
-                    <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-ink-3">
+                    <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-ink-3">
                       Wähle deine Reifeprüfung / Herkunft:
-                    </h4>
+                    </h3>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
                       <button
@@ -1279,9 +1278,9 @@ export default function MedAT2027TerminePage() {
                         <>
                           <div className="flex items-center gap-2">
                             <span className="text-lg">🇦🇹</span>
-                            <h5 className="font-bold text-ink text-[14.5px] sm:text-[16px]">
+                            <h4 className="font-bold text-ink text-[14.5px] sm:text-[16px]">
                               Österreicher-Quote: Deine Erfolgschancen
-                            </h5>
+                            </h4>
                           </div>
                           <p className="text-[12.5px] sm:text-sm text-ink-2 leading-relaxed">
                             Von den 1.950 Plätzen sind ca. <strong>1.462 Plätze</strong> für Kandidat:innen mit
@@ -1304,9 +1303,9 @@ export default function MedAT2027TerminePage() {
                         <>
                           <div className="flex items-center gap-2">
                             <span className="text-lg">🇪🇺</span>
-                            <h5 className="font-bold text-ink text-[14.5px] sm:text-[16px]">
+                            <h4 className="font-bold text-ink text-[14.5px] sm:text-[16px]">
                               EU-Quote: Hochkompetitives Teilnehmerfeld
-                            </h5>
+                            </h4>
                           </div>
                           <p className="text-[12.5px] sm:text-sm text-ink-2 leading-relaxed">
                             Für EU-Bürger:innen (insbesondere aus Deutschland) stehen maximal <strong>390 Plätze</strong> bundesweit
@@ -1329,9 +1328,9 @@ export default function MedAT2027TerminePage() {
                         <>
                           <div className="flex items-center gap-2">
                             <span className="text-lg">🌍</span>
-                            <h5 className="font-bold text-ink text-[14.5px] sm:text-[16px]">
+                            <h4 className="font-bold text-ink text-[14.5px] sm:text-[16px]">
                               Drittstaaten-Quote: Maximal 5 % Kontingent
-                            </h5>
+                            </h4>
                           </div>
                           <p className="text-[12.5px] sm:text-sm text-ink-2 leading-relaxed">
                             Bundesweit entfallen rund <strong>98 Plätze</strong> auf Drittstaatsangehörige.
@@ -1383,9 +1382,9 @@ export default function MedAT2027TerminePage() {
                             <span className="num font-bold text-[10.5px] sm:text-xs bg-paper px-2 py-0.5 rounded-md border border-line text-ink shrink-0">
                               {block.timeRange}
                             </span>
-                            <h4 className="text-[13px] sm:text-base font-bold text-ink leading-snug">
+                            <h3 className="text-[13px] sm:text-base font-bold text-ink leading-snug">
                               {block.title}
-                            </h4>
+                            </h3>
                           </div>
 
                           {block.secondsPerQuestion > 0 && (
@@ -1477,7 +1476,7 @@ export default function MedAT2027TerminePage() {
                         <span className="text-xl sm:text-2xl shrink-0 mt-0.5">{item.icon}</span>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-start sm:items-center justify-between gap-1.5 flex-wrap sm:flex-nowrap">
-                            <h4 className="text-[13px] sm:text-sm font-bold text-ink leading-tight">{item.name}</h4>
+                            <h3 className="text-[13px] sm:text-sm font-bold text-ink leading-tight">{item.name}</h3>
                             <span className={`rounded-md border px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider shrink-0 ${item.badgeColor}`}>
                               {item.status}
                             </span>
@@ -1508,7 +1507,7 @@ export default function MedAT2027TerminePage() {
                     <div className="rounded-xl sm:rounded-2xl border border-line bg-paper p-4 sm:p-5 space-y-2">
                       <div className="flex items-center gap-2">
                         <span className="text-lg sm:text-xl">🧥</span>
-                        <h4 className="font-bold text-ink text-[14px] sm:text-[15px]">Das Zwiebelprinzip</h4>
+                        <h3 className="font-bold text-ink text-[14px] sm:text-[15px]">Das Zwiebelprinzip</h3>
                       </div>
                       <p className="text-[11.5px] sm:text-[13px] text-ink-2 leading-relaxed">
                         Die Messehallen (insbesondere Messe Wien Halle D und Messe Innsbruck) sind klimatisiert.
@@ -1521,7 +1520,7 @@ export default function MedAT2027TerminePage() {
                     <div className="rounded-xl sm:rounded-2xl border border-line bg-paper p-4 sm:p-5 space-y-2">
                       <div className="flex items-center gap-2">
                         <span className="text-lg sm:text-xl">🥪</span>
-                        <h4 className="font-bold text-ink text-[14px] sm:text-[15px]">Ernährung in der 60-Minuten-Pause</h4>
+                        <h3 className="font-bold text-ink text-[14px] sm:text-[15px]">Ernährung in der 60-Minuten-Pause</h3>
                       </div>
                       <p className="text-[11.5px] sm:text-[13px] text-ink-2 leading-relaxed">
                         Vermeide unbedingt Döner, Pizza oder zuckerhaltige Softdrinks. Ein rapider Glukoseschub
@@ -1534,7 +1533,7 @@ export default function MedAT2027TerminePage() {
                     <div className="rounded-xl sm:rounded-2xl border border-line bg-paper p-4 sm:p-5 space-y-2">
                       <div className="flex items-center gap-2">
                         <span className="text-lg sm:text-xl">🧠</span>
-                        <h4 className="font-bold text-ink text-[14px] sm:text-[15px]">Die 3-Sekunden-Reset-Routine</h4>
+                        <h3 className="font-bold text-ink text-[14px] sm:text-[15px]">Die 3-Sekunden-Reset-Routine</h3>
                       </div>
                       <p className="text-[11.5px] sm:text-[13px] text-ink-2 leading-relaxed">
                         Wenn im BMS eine Frage unklar ist oder eine Zahlenfolge nicht aufgeht: Rate nach
@@ -1546,7 +1545,7 @@ export default function MedAT2027TerminePage() {
                     <div className="rounded-xl sm:rounded-2xl border border-line bg-paper p-4 sm:p-5 space-y-2">
                       <div className="flex items-center gap-2">
                         <span className="text-lg sm:text-xl">🚊</span>
-                        <h4 className="font-bold text-ink text-[14px] sm:text-[15px]">Frühe Anreise & Hotelbuchung</h4>
+                        <h3 className="font-bold text-ink text-[14px] sm:text-[15px]">Frühe Anreise & Hotelbuchung</h3>
                       </div>
                       <p className="text-[11.5px] sm:text-[13px] text-ink-2 leading-relaxed">
                         Reist du von außerhalb an, buche dein Hotel in Messenähe (z. B. Wien Leopoldstadt oder

@@ -91,7 +91,6 @@ export default function ResetPasswordPage() {
   };
 
   useEffect(() => {
-    document.title = "Passwort festlegen — MedAT Prep | Sichere Kontowiederherstellung";
     window.scrollTo(0, 0);
 
     // 1. Check for IISER-style custom token FIRST
@@ -451,9 +450,9 @@ export default function ResetPasswordPage() {
                 <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200 shadow-sm text-3xl">
                   ✓
                 </div>
-                <h2 className="display text-2xl font-bold text-ink">
+                <h1 className="display text-2xl font-bold text-ink">
                   Passwort erfolgreich geändert!
-                </h2>
+                </h1>
                 <p className="text-[14.5px] leading-relaxed text-ink-2">
                   Dein neues Passwort ist ab sofort aktiv. Du wirst in wenigen Augenblicken direkt zur Anmeldung weitergeleitet.
                 </p>

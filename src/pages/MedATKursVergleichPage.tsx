@@ -182,10 +182,8 @@ export default function MedATKursVergleichPage() {
   const [faqCategory, setFaqCategory] = useState<string>("Alle");
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 
-  // SEO Page Title & Page View Tracking
+  // Page View Tracking
   useEffect(() => {
-    document.title =
-      "MedAT Vorbereitungskurse im Vergleich 2027: Warum 1.500 € Kurse ausgedient haben | MedAT Prep";
     track("page_view", {
       page: "medat-kurs-vergleich",
       topic: "promotional_comparison",
@@ -992,7 +990,7 @@ export default function MedATKursVergleichPage() {
                       <span className="rounded bg-rose-50 border border-rose-200 px-2 py-0.5 text-[10px] font-bold text-rose-800 block mb-2 w-fit">
                         Fachwissen BMS
                       </span>
-                      <h4 className="text-sm font-bold text-ink">BMS-Fragen mit Erklärungen</h4>
+                      <h3 className="text-sm font-bold text-ink">BMS-Fragen mit Erklärungen</h3>
                       <p className="mt-2 text-xs text-ink-2 leading-relaxed">
                         Übe Biologie, Chemie, Physik und Mathematik auf Matura-Niveau. Jede Aufgabe enthält detaillierte Lösungswege und Rechenschritte.
                       </p>
@@ -1007,7 +1005,7 @@ export default function MedATKursVergleichPage() {
                       <span className="rounded bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-bold text-emerald-800 block mb-2 w-fit">
                         Kostenlose Orientierung
                       </span>
-                      <h4 className="text-sm font-bold text-ink">24-Fragen-Einstufungstest</h4>
+                      <h3 className="text-sm font-bold text-ink">24-Fragen-Einstufungstest</h3>
                       <p className="mt-2 text-xs text-ink-2 leading-relaxed">
                         Finde in unter 10 Minuten heraus, wo deine Stärken und Wissenslücken über alle vier Module (BMS, KFF, TV, SEK) liegen.
                       </p>
@@ -1022,7 +1020,7 @@ export default function MedATKursVergleichPage() {
                       <span className="rounded bg-blue-50 border border-blue-200 px-2 py-0.5 text-[10px] font-bold text-blue-800 block mb-2 w-fit">
                         Austausch & Lerngruppen
                       </span>
-                      <h4 className="text-sm font-bold text-ink">MedAT 2027 Telegram-Gruppe</h4>
+                      <h3 className="text-sm font-bold text-ink">MedAT 2027 Telegram-Gruppe</h3>
                       <p className="mt-2 text-xs text-ink-2 leading-relaxed">
                         Vernetze dich kostenlos mit anderen Vorbereitenden für Wien, Innsbruck, Graz und Linz. Tauscht Lerntipps, Fragen und Motivation aus.
                       </p>
@@ -1158,9 +1156,9 @@ export default function MedATKursVergleichPage() {
 
               {/* Internal Linking & Next Steps */}
               <div className="border-t border-line pt-8 space-y-4">
-                <h4 className="text-sm font-bold uppercase tracking-wider text-ink-4">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-ink-4">
                   Passende Leitfäden für deine Vorbereitung:
-                </h4>
+                </h3>
                 <div className="grid gap-3 sm:grid-cols-3 text-xs">
                   <Link
                     to="/medat-vorbereitung"
@@ -1170,14 +1168,14 @@ export default function MedATKursVergleichPage() {
                     <span className="text-ink-3 mt-1 block">Der 16-Wochen-Masterplan & Stunden-Rechner</span>
                   </Link>
                   <Link
-                    to="/kff-strategie"
+                    to="/kff-strategie-schnellste-punkte"
                     className="rounded-xl border border-line bg-paper p-3.5 hover:border-primary/50 transition-colors"
                   >
                     <span className="font-bold text-ink block">KFF-Strategie</span>
                     <span className="text-ink-3 mt-1 block">Zahlenfolgen & Gedächtnispalast trainieren</span>
                   </Link>
                   <Link
-                    to="/bms-masterplan"
+                    to="/bms-masterplan-vorbereitung"
                     className="rounded-xl border border-line bg-paper p-3.5 hover:border-primary/50 transition-colors"
                   >
                     <span className="font-bold text-ink block">BMS-Masterplan</span>

@@ -26,7 +26,6 @@ export default function PrivacyPage() {
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   useEffect(() => {
-    document.title = "Datenschutz & DSGVO — MedAT Prep | 100% DSGVO-konform";
     window.scrollTo(0, 0);
     track("page_view", { page: "privacy_policy" });
   }, []);
@@ -66,7 +65,7 @@ export default function PrivacyPage() {
 
           <div className="flex items-center gap-2.5 sm:gap-4">
             <Link
-              to="/contact"
+              to="/kontakt"
               className="hidden text-xs sm:text-sm font-semibold text-ink-2 hover:text-primary sm:inline-block"
             >
               Kontakt & Support
@@ -94,7 +93,7 @@ export default function PrivacyPage() {
           <div className="wrap max-w-4xl text-center">
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-50 px-3.5 py-1 text-xs font-bold text-emerald-800 shadow-sm">
               <IconShield className="h-4 w-4 text-emerald-600" />
-              <span>Datenschutz nach europäischen Standards · Stand: Jänner 2027</span>
+              <span>Datenschutz nach europäischen Standards · Stand: Dezember 2026</span>
             </div>
 
             <h1 className="display mt-5 text-[32px] xs:text-[38px] sm:text-[48px] leading-[1.08] text-ink">

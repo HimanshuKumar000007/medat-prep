@@ -84,7 +84,6 @@ export default function ContactPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   useEffect(() => {
-    document.title = "Kontakt & Support — MedAT Prep | Schnelle Hilfe & Didaktik";
     window.scrollTo(0, 0);
     track("page_view", { page: "contact_support" });
   }, []);
@@ -167,7 +166,7 @@ export default function ContactPage() {
 
           <div className="flex items-center gap-2.5 sm:gap-4">
             <Link
-              to="/about"
+              to="/ueber-uns"
               className="hidden text-xs sm:text-sm font-semibold text-ink-2 hover:text-primary sm:inline-block"
             >
               Über das Team
@@ -433,7 +432,7 @@ export default function ContactPage() {
               <div className="rounded-2xl border border-line bg-paper p-6 shadow-sm">
                 <div className="flex items-center gap-2">
                   <IconClock className="h-5 w-5 text-primary" />
-                  <h4 className="text-sm font-bold text-ink">Service- & Supportzeiten</h4>
+                  <h3 className="text-sm font-bold text-ink">Service- & Supportzeiten</h3>
                 </div>
                 <div className="mt-3 space-y-2 text-xs sm:text-sm text-ink-2">
                   <div className="flex justify-between py-1 border-b border-line/60">

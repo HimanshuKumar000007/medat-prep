@@ -216,9 +216,8 @@ export default function KFFStrategiePage() {
   const [faqCategory, setFaqCategory] = useState<string>("Alle");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  // Set page title & track view
+  // Track view
   useEffect(() => {
-    document.title = "KFF-Strategie: Warum Kognitive Fähigkeiten deine schnellsten Punkte bringen | MedAT Prep Wien";
     window.scrollTo(0, 0);
     track("page_view", { page: "kff-strategie-guide" });
 
@@ -360,7 +359,7 @@ export default function KFFStrategiePage() {
                 <IconClock className="h-2.5 w-2.5 shrink-0" /> 8 Min. Lesezeit
               </span>
               <span className="rounded-md bg-paper-2 border border-line px-2 py-0.5 text-[8.5px] xs:text-[9.5px] font-semibold text-ink-3 inline-flex items-center gap-1">
-                <IconCalendar className="h-2.5 w-2.5 shrink-0" /> 20. Jänner 2027
+                <IconCalendar className="h-2.5 w-2.5 shrink-0" /> 2. Dezember 2026
               </span>
               <span className="rounded-md bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[8.5px] xs:text-[9.5px] font-bold text-emerald-800">
                 ✓ Wissenschaftlich fundiert
@@ -854,9 +853,9 @@ export default function KFFStrategiePage() {
                   <div className="rounded-2xl sm:rounded-3xl border border-line bg-paper p-4 sm:p-7 space-y-4 sm:space-y-5 shadow-xs">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <div>
-                        <h4 className="text-sm sm:text-base font-bold text-ink">
+                        <h3 className="text-sm sm:text-base font-bold text-ink">
                           Interaktiver Ausweis-Simulator: Thomas Pichler (Ausweis 14 von 25)
-                        </h4>
+                        </h3>
                         <p className="text-xs text-ink-3">
                           Schalte zwischen Standard-Lernen und der Loci-Methode um.
                         </p>
@@ -1022,7 +1021,7 @@ export default function KFFStrategiePage() {
                     ].map((pat, idx) => (
                       <div key={idx} className="rounded-xl sm:rounded-2xl border border-line bg-paper p-3.5 sm:p-4 space-y-1.5 shadow-2xs">
                         <div className="flex items-center justify-between">
-                          <h4 className="text-xs sm:text-sm font-bold text-ink">{pat.title}</h4>
+                          <h3 className="text-xs sm:text-sm font-bold text-ink">{pat.title}</h3>
                           <span className="rounded bg-paper-2 border border-line text-[9.5px] font-bold px-1.5 py-0.5 text-ink-3">
                             {pat.badge}
                           </span>
@@ -1064,21 +1063,21 @@ export default function KFFStrategiePage() {
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div className="rounded-xl bg-paper p-3.5 border border-line space-y-1">
                         <span className="text-primary font-bold text-xs uppercase">Schritt 1</span>
-                        <h4 className="text-xs sm:text-sm font-bold text-ink">Vokale zählen</h4>
+                        <h3 className="text-xs sm:text-sm font-bold text-ink">Vokale zählen</h3>
                         <p className="text-[11.5px] text-ink-2 leading-relaxed">
                           Isoliere sofort A, E, I, O, U. Bei <code>A, E, I</code> ist die Silbenstruktur meist 3-silbig (z. B. The-ra-pie).
                         </p>
                       </div>
                       <div className="rounded-xl bg-paper p-3.5 border border-line space-y-1">
                         <span className="text-primary font-bold text-xs uppercase">Schritt 2</span>
-                        <h4 className="text-xs sm:text-sm font-bold text-ink">Präfix & Suffix</h4>
+                        <h3 className="text-xs sm:text-sm font-bold text-ink">Präfix & Suffix</h3>
                         <p className="text-[11.5px] text-ink-2 leading-relaxed">
                           Prüfe gängige Endungen: -UNG, -HEIT, -KEIT, -TION, -IE, -ER. Bei P, H, T, R, S, I, E drängt sich <code>-THERAPIE</code> auf.
                         </p>
                       </div>
                       <div className="rounded-xl bg-paper p-3.5 border border-line space-y-1">
                         <span className="text-primary font-bold text-xs uppercase">Schritt 3</span>
-                        <h4 className="text-xs sm:text-sm font-bold text-ink">Anfangsbuchstabe</h4>
+                        <h3 className="text-xs sm:text-sm font-bold text-ink">Anfangsbuchstabe</h3>
                         <p className="text-[11.5px] text-ink-2 leading-relaxed">
                           Das Lösungswort lautet <strong>THERAPIE</strong> → Anfangsbuchstabe ist <strong>T</strong>. Richtige Antwort sofort markieren!
                         </p>
@@ -1108,7 +1107,7 @@ export default function KFFStrategiePage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="rounded-xl border border-line bg-paper p-4 space-y-2">
                       <span className="text-xs font-bold text-primary uppercase">Syllogismus-Muster A</span>
-                      <h4 className="text-sm font-bold text-ink">„Alle A sind B“ & „Alle B sind C“</h4>
+                      <h3 className="text-sm font-bold text-ink">„Alle A sind B“ & „Alle B sind C“</h3>
                       <p className="text-xs text-ink-2 leading-relaxed">
                         Visualisierung: Kreis A liegt vollständig in Kreis B. Kreis B liegt vollständig in Kreis C.
                         Zwingende Schlussfolgerung: <strong>Alle A sind zwingend auch C</strong>.
@@ -1117,7 +1116,7 @@ export default function KFFStrategiePage() {
 
                     <div className="rounded-xl border border-line bg-paper p-4 space-y-2">
                       <span className="text-xs font-bold text-primary uppercase">Syllogismus-Muster B</span>
-                      <h4 className="text-sm font-bold text-ink">„Kein A ist B“ & „Einige C sind A“</h4>
+                      <h3 className="text-sm font-bold text-ink">„Kein A ist B“ & „Einige C sind A“</h3>
                       <p className="text-xs text-ink-2 leading-relaxed">
                         Visualisierung: Kreise A und B haben Schnittmenge Null. Kreis C schneidet Kreis A.
                         Zwingende Schlussfolgerung: <strong>Einige C sind zwingend nicht B</strong>.
@@ -1184,9 +1183,9 @@ export default function KFFStrategiePage() {
                             Fokus: {step.focus}
                           </span>
                         </div>
-                        <h4 className="mt-1 text-sm sm:text-base font-bold text-ink">
+                        <h3 className="mt-1 text-sm sm:text-base font-bold text-ink">
                           {step.title}
-                        </h4>
+                        </h3>
                         <p className="mt-1 text-xs sm:text-[13px] text-ink-2 leading-relaxed">
                           {step.tasks}
                         </p>

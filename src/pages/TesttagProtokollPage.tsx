@@ -310,8 +310,6 @@ export default function TesttagProtokollPage() {
 
   // Tracking
   useEffect(() => {
-    document.title =
-      "Testtag-Protokoll: Mentale Stärke, Pausenmanagement & Prüfungspsychologie | MedAT Prep";
     track("page_view", {
       page: "testtag-protokoll-mentale-staerke",
       topic: "testtag_protokoll",
@@ -534,7 +532,7 @@ export default function TesttagProtokollPage() {
                 <IconClock className="h-2.5 w-2.5 shrink-0" /> 5 Min. Lesezeit
               </span>
               <span className="rounded-md bg-paper-2 border border-line px-2 py-0.5 text-[8.5px] xs:text-[9.5px] font-semibold text-ink-3 inline-flex items-center gap-1">
-                <IconCalendar className="h-2.5 w-2.5 shrink-0" /> 24. Februar 2027
+                <IconCalendar className="h-2.5 w-2.5 shrink-0" /> 18. November 2026
               </span>
               <span className="rounded-md bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[8.5px] xs:text-[9.5px] font-bold text-emerald-800">
                 ✓ Messehallen-Ordnung 2027 validiert
@@ -800,7 +798,7 @@ export default function TesttagProtokollPage() {
                           {item.allowed ? "✓ Erlaubt" : "✕ Verboten"}
                         </span>
                       </div>
-                      <h4 className="text-xs font-bold text-ink mt-1.5">{item.name}</h4>
+                      <h3 className="text-xs font-bold text-ink mt-1.5">{item.name}</h3>
                       <p className="text-[11px] text-ink-3 mt-1 leading-snug">{item.note}</p>
                     </div>
                   ))}
@@ -918,7 +916,7 @@ export default function TesttagProtokollPage() {
                           {meal.type === "good" ? "✓ MedAT-Powerpack" : "❌ Häufiger Fehler"}
                         </span>
                       </div>
-                      <h4 className="text-xs sm:text-sm font-bold text-ink">{meal.title}</h4>
+                      <h3 className="text-xs sm:text-sm font-bold text-ink">{meal.title}</h3>
                       <ul className="space-y-1.5 text-xs text-ink-2">
                         {meal.items.map((it, i) => (
                           <li key={i} className="flex items-start gap-2">
@@ -1003,7 +1001,7 @@ export default function TesttagProtokollPage() {
                     <span className="text-[10px] font-bold uppercase tracking-wider text-primary">
                       Routine 1: Der Block-Reset
                     </span>
-                    <h4 className="text-xs sm:text-sm font-bold text-ink">Vergangenes ist vergangen</h4>
+                    <h3 className="text-xs sm:text-sm font-bold text-ink">Vergangenes ist vergangen</h3>
                     <p className="text-[11.5px] text-ink-3 leading-relaxed">
                       Nach Abgabe des BMS-Heftes gilt ein striktes Denkverbot für vergangene Aufgaben. Wer
                       in der Pause darüber nachgrübelt, ob Frage 32 in Chemie C oder D war, sabotiert seine
@@ -1015,7 +1013,7 @@ export default function TesttagProtokollPage() {
                     <span className="text-[10px] font-bold uppercase tracking-wider text-primary">
                       Routine 2: Die Re-Fokussierung
                     </span>
-                    <h4 className="text-xs sm:text-sm font-bold text-ink">Der Tunnelblick vor KFF</h4>
+                    <h3 className="text-xs sm:text-sm font-bold text-ink">Der Tunnelblick vor KFF</h3>
                     <p className="text-[11.5px] text-ink-3 leading-relaxed">
                       Um 13:50 Uhr nimmst du deinen Sitzplatz ein. Blende die tausenden Gesichter um dich
                       herum aus. Fixiere deinen Blick auf die Schreibtischkante, atme dreimal tief aus und
@@ -1094,7 +1092,7 @@ export default function TesttagProtokollPage() {
                         {block.time}
                       </span>
                       <div>
-                        <h4 className="text-xs sm:text-sm font-bold text-ink">{block.title}</h4>
+                        <h3 className="text-xs sm:text-sm font-bold text-ink">{block.title}</h3>
                         <p className="text-[11.5px] text-ink-3 mt-0.5 leading-relaxed">{block.desc}</p>
                       </div>
                     </div>

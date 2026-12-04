@@ -47,7 +47,16 @@ export default function Social() {
               </div>
               <div className="mt-6 border-t border-line pt-3.5 flex items-center justify-between text-xs text-ink-3">
                 <span className="font-semibold text-primary">✓ 40 % Gesamtwichtung</span>
-                <span>Bio · Chem · Phys · Math</span>
+                <a
+                  href="/bms-masterplan-vorbereitung"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate("/bms-masterplan-vorbereitung");
+                  }}
+                  className="font-bold text-primary hover:underline"
+                >
+                  Zum BMS-Masterplan →
+                </a>
               </div>
             </div>
           </Reveal>
@@ -73,6 +82,16 @@ export default function Social() {
                 >
                   Jetzt kostenlos testen →
                 </button>
+                <a
+                  href="/einstufungstest"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate("/einstufungstest");
+                  }}
+                  className="mt-2 block text-center text-[11.5px] font-semibold text-ink-3 hover:text-primary transition-colors"
+                >
+                  Details & Aufbau des Einstufungstests →
+                </a>
               </div>
             </div>
           </Reveal>
@@ -169,9 +188,29 @@ export default function Social() {
                     </button>
                     <div id={`article-${a.index}`} className={`acc-body ${open ? "open" : ""}`}>
                       <div className="acc-inner">
-                        <p className="max-w-3xl pb-4 xs:pb-5 sm:pb-7 pl-0 xs:pl-8 sm:pl-[52px] pr-2 sm:pr-4 text-[13px] xs:text-[14px] sm:text-[15px] leading-relaxed text-ink-2 lg:pl-[64px]">
-                          {a.summary}
-                        </p>
+                        <div className="max-w-3xl pb-4 xs:pb-5 sm:pb-7 pl-0 xs:pl-8 sm:pl-[52px] pr-2 sm:pr-4 text-[13px] xs:text-[14px] sm:text-[15px] leading-relaxed text-ink-2 lg:pl-[64px]">
+                          <p>{a.summary}</p>
+                          {(() => {
+                            const hrefMap: Record<string, string> = {
+                              "01": "/medat-2027-termine-fristen",
+                              "02": "/kff-strategie-schnellste-punkte",
+                              "03": "/quoten-bewerberzahlen-analyse",
+                            };
+                            const href = hrefMap[a.index] ?? "/medat-vorbereitung";
+                            return (
+                              <a
+                                href={href}
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  navigate(href);
+                                }}
+                                className="mt-2.5 inline-flex items-center gap-1 text-[12.5px] font-bold text-primary hover:underline"
+                              >
+                                <span>Vollständigen Leitfaden lesen →</span>
+                              </a>
+                            );
+                          })()}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -181,7 +220,7 @@ export default function Social() {
           </div>
 
           <Reveal delay={150}>
-            <div className="mt-6 sm:mt-8">
+            <div className="mt-6 sm:mt-8 flex flex-wrap items-center justify-between gap-4">
               <a
                 href="/blog"
                 onClick={(e) => {
@@ -197,6 +236,29 @@ export default function Social() {
                   kostenlos im Basis-Zugang lesen →
                 </span>
               </a>
+              <div className="flex flex-wrap items-center gap-3 text-[12.5px] font-bold">
+                <a
+                  href="/medat-vorbereitung"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate("/medat-vorbereitung");
+                  }}
+                  className="text-ink-2 hover:text-primary transition-colors"
+                >
+                  MedAT-Leitfaden →
+                </a>
+                <span className="text-line-2">·</span>
+                <a
+                  href="/medat-rechner"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate("/medat-rechner");
+                  }}
+                  className="text-primary hover:underline"
+                >
+                  MedAT-Punkterechner →
+                </a>
+              </div>
             </div>
           </Reveal>
         </div>
