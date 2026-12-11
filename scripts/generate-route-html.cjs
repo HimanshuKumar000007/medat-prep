@@ -779,9 +779,12 @@ for (const [route, meta] of Object.entries(routes)) {
   }
 
   const fallbackHtml = buildFallbackHtml(route, meta);
+  const ssrHideStyle = `<style>html.js-ready [data-ssr-fallback]{display:none!important}html:not(.js-ready) [data-js-loader]{display:none!important}@keyframes medatSpin{to{transform:rotate(360deg)}}</style><script>document.documentElement.classList.add("js-ready");</script>`;
+  customHtml = customHtml.replace("</head>", `    ${ssrHideStyle}\n  </head>`);
+  const loaderHtml = `<div data-js-loader="true" style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#ffffff;font-family:system-ui,-apple-system,sans-serif"><div style="display:flex;flex-direction:column;align-items:center;gap:12px"><div style="width:32px;height:32px;border:3px solid #e2e8f0;border-top-color:#dc2626;border-radius:9999px;animation:medatSpin 0.8s linear infinite"></div><span style="font-size:13px;font-weight:600;color:#64748b">MedAT Prep wird geladen...</span></div></div>`;
   customHtml = customHtml.replace(
     /<div\s+id="root">\s*<\/div>/i,
-    `<div id="root">${fallbackHtml}</div>`
+    `<div id="root">${fallbackHtml}${loaderHtml}</div>`
   );
 
   if (route === "/") {
