@@ -7,6 +7,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import {
   AlertTriangle,
   BarChart3,
@@ -14,11 +15,15 @@ import {
   Copy,
   Eye,
   EyeOff,
+  KeyRound,
+  Link2,
   Lock,
   LogOut,
   RefreshCw,
   Share2,
+  ShieldCheck,
   Sparkles,
+  TrendingUp,
 } from "lucide-react";
 import {
   Area,
@@ -73,6 +78,13 @@ const AMBASSADOR_FAQS = [
 ];
 
 const CALC_PRESETS = [1, 10, 25, 50, 100, 500];
+
+const fadeUp = {
+  initial: { opacity: 0, y: 16 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-40px" },
+  transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const },
+};
 
 export default function AmbassadorPage() {
   const featureEnabled = isAmbassadorFrontendEnabled();
@@ -242,21 +254,24 @@ export default function AmbassadorPage() {
   return (
     <div className="min-h-screen bg-paper font-sans text-ink selection:bg-primary-subtle selection:text-primary overflow-x-hidden">
       {/* Minimal Sticky Header */}
-      <header className="sticky top-0 z-40 border-b border-line/80 bg-paper/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-line/80 bg-paper/90 backdrop-blur-lg">
         <div className="wrap flex h-16 items-center justify-between gap-3">
           <div className="flex items-center gap-3 sm:gap-4 min-w-0">
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 rounded-lg py-1 text-sm font-semibold text-ink-3 transition-colors hover:text-primary shrink-0"
+              className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-semibold text-ink-3 transition-colors hover:bg-paper-2 hover:text-primary shrink-0"
             >
               <span>←</span>
               <span className="hidden xs:inline">Startseite</span>
             </Link>
             <div className="h-4 w-px bg-line shrink-0" />
             <Link to="/" className="flex items-center gap-2 shrink-0" aria-label="MedAT Prep">
-              <LogoMark className="h-6 w-6" />
-              <span className="text-[15px] font-bold tracking-tight text-ink">
+              <LogoMark className="h-7 w-7" />
+              <span className="text-[15px] font-extrabold tracking-tight text-ink">
                 MedAT<span className="text-primary">Prep</span>
+              </span>
+              <span className="hidden md:inline-flex items-center rounded-md border border-primary/20 bg-primary-subtle px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
+                Ambassador
               </span>
             </Link>
           </div>
@@ -265,14 +280,14 @@ export default function AmbassadorPage() {
             <button
               type="button"
               onClick={() => scrollToSection(lookupRef.current)}
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-line bg-paper px-3 py-1.5 text-xs font-semibold text-ink-2 transition-colors hover:border-line-2 hover:text-ink"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-line bg-paper px-3.5 py-2 text-xs font-semibold text-ink-2 transition-colors hover:border-line-2 hover:bg-paper-2 hover:text-ink"
             >
               Meine Empfehlungen
             </button>
             <button
               type="button"
               onClick={() => scrollToSection(generatorRef.current)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-xs font-semibold text-paper shadow-red transition-colors hover:bg-primary-hover"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-paper shadow-red transition-all hover:bg-primary-hover active:scale-[0.98]"
             >
               Link erstellen
               <IconArrowRight className="h-3.5 w-3.5" />
@@ -283,26 +298,38 @@ export default function AmbassadorPage() {
 
       <main className="pb-20">
         {/* 1. HERO / AMBASSADOR INTRODUCTION */}
-        <section className="relative overflow-hidden border-b border-line bg-gradient-to-b from-paper-3 to-paper py-14 sm:py-20">
-          <div className="wrap">
-            <div className="mx-auto max-w-3xl text-center">
+        <section className="relative overflow-hidden border-b border-line bg-paper-2 py-14 sm:py-20">
+          {/* Layered MedAT Prep ambient glow + subtle hex pattern */}
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(ellipse 80% 55% at 50% -15%, rgba(220,38,38,0.08), transparent)",
+            }}
+            aria-hidden="true"
+          />
+          <div className="hex-pattern pointer-events-none absolute inset-0 opacity-[0.025]" aria-hidden="true" />
+
+          <div className="wrap relative grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
+            {/* Left Column: Core Pitch */}
+            <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary-subtle px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-primary">
                 <Sparkles className="h-3.5 w-3.5" />
                 MEDAT PREP AMBASSADOR PROGRAM
               </div>
 
-              <h1 className="mt-5 font-heading text-3xl font-extrabold tracking-tight text-ink sm:text-5xl sm:leading-[1.12]">
+              <h1 className="mt-5 font-heading text-3xl font-extrabold tracking-tight text-ink sm:text-5xl sm:leading-[1.1]">
                 Empfehle MedAT Prep.{" "}
                 <span className="text-primary">Verdiene 8 € pro Empfehlung.</span>
               </h1>
 
-              <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-ink-2 sm:text-lg">
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-2 sm:text-lg">
                 Teile deinen persönlichen Empfehlungslink mit zukünftigen Medizinstudierenden und
                 erhalte 8 € für jeden qualifizierten Kauf über deinen Link.
               </p>
 
               {/* 4 Core Benefits */}
-              <div className="mx-auto mt-8 grid max-w-2xl grid-cols-1 gap-3 text-left sm:grid-cols-2">
+              <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {[
                   "Kein separates Benutzerkonto erforderlich",
                   "Persönlicher Empfehlungslink",
@@ -311,7 +338,7 @@ export default function AmbassadorPage() {
                 ].map((benefit) => (
                   <div
                     key={benefit}
-                    className="flex items-center gap-2.5 rounded-xl border border-line bg-paper px-4 py-3 shadow-sm"
+                    className="flex items-center gap-2.5 rounded-xl border border-line bg-paper px-4 py-3 shadow-sm transition-shadow hover:shadow-md"
                   >
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-success-subtle text-success">
                       <IconCheck className="h-3.5 w-3.5" />
@@ -322,11 +349,11 @@ export default function AmbassadorPage() {
               </div>
 
               {/* Hero CTAs */}
-              <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <button
                   type="button"
                   onClick={() => scrollToSection(generatorRef.current)}
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-bold text-paper shadow-cta transition-all hover:bg-primary-hover active:scale-[0.99]"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-primary px-6 py-4 text-sm font-bold text-paper shadow-cta transition-all hover:bg-primary-hover active:scale-[0.99]"
                 >
                   Empfehlungslink erstellen
                   <IconArrowRight className="h-4 w-4" />
@@ -334,47 +361,129 @@ export default function AmbassadorPage() {
                 <button
                   type="button"
                   onClick={() => scrollToSection(lookupRef.current)}
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-line bg-paper px-6 py-3.5 text-sm font-bold text-ink transition-colors hover:border-line-2 hover:bg-paper-2"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-line bg-paper px-6 py-4 text-sm font-bold text-ink transition-colors hover:border-line-2 hover:bg-paper-3"
                 >
                   Meine Empfehlungen ansehen
                 </button>
               </div>
 
-              <p className="mt-5 text-xs text-ink-3">
+              <p className="mt-4 text-xs text-ink-3">
                 Hinweis: Vergütungen hängen von erfolgreichen, qualifizierten Käufen neuer Kund:innen
                 ab und sind nicht garantiert.
               </p>
 
               {!featureEnabled && (
-                <div className="mx-auto mt-6 max-w-xl rounded-xl border border-warning/40 bg-warning-subtle px-4 py-3 text-xs font-medium text-ink">
-                  Das Ambassador-Programm befindet sich aktuell in der vorbereitenden Testphase. Die
-                  Live-Freischaltung erfolgt in Kürze.
+                <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-warning/40 bg-warning-subtle px-4 py-3 text-xs font-medium text-ink">
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
+                  <span>
+                    Das Ambassador-Programm befindet sich aktuell in der vorbereitenden Testphase.
+                    Die Live-Freischaltung erfolgt in Kürze.
+                  </span>
                 </div>
               )}
+            </div>
+
+            {/* Right Column: Visual 3-Step Flow Card */}
+            <div className="rounded-2xl border border-line bg-paper p-6 shadow-xl sm:p-7">
+              <div className="flex items-center justify-between border-b border-line pb-4">
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-ink-3">
+                    So einfach funktioniert&apos;s
+                  </div>
+                  <div className="mt-0.5 font-heading text-lg font-extrabold text-ink">
+                    In 3 Schritten zur Provision
+                  </div>
+                </div>
+                <span className="rounded-full bg-primary-subtle px-3 py-1 font-heading text-sm font-extrabold text-primary tabular-nums">
+                  8,00 € / Kauf
+                </span>
+              </div>
+
+              <div className="mt-5 space-y-4">
+                {[
+                  {
+                    step: "01",
+                    icon: Link2,
+                    title: "Persönlichen Link generieren",
+                    desc: "Ohne Registrierung – sofortiger Link + private Zugangs-ID.",
+                  },
+                  {
+                    step: "02",
+                    icon: Share2,
+                    title: "Mit MedAT-Community teilen",
+                    desc: "Per WhatsApp, Telegram, Instagram oder direkt in Lerngruppen.",
+                  },
+                  {
+                    step: "03",
+                    icon: TrendingUp,
+                    title: "8,00 € pro Kauf verdienen",
+                    desc: "Jeder qualifizierte Erstkauf wird transparent gutgeschrieben.",
+                  },
+                ].map((item) => {
+                  const IconComp = item.icon;
+                  return (
+                    <div
+                      key={item.step}
+                      className="flex items-start gap-3.5 rounded-xl border border-line/80 bg-paper-2 p-3.5"
+                    >
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-night text-paper">
+                        <IconComp className="h-4 w-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono text-[10px] font-bold text-primary">
+                            SCHRITT {item.step}
+                          </span>
+                        </div>
+                        <div className="text-sm font-bold text-ink">{item.title}</div>
+                        <div className="mt-0.5 text-xs text-ink-3">{item.desc}</div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="mt-5 flex items-center justify-between rounded-xl bg-night px-4 py-3 text-xs text-paper">
+                <span className="flex items-center gap-2 font-medium text-paper/80">
+                  <ShieldCheck className="h-4 w-4 text-success" />
+                  30 Tage Attributionsfenster
+                </span>
+                <span className="font-bold text-paper">100 % DSGVO-konform</span>
+              </div>
             </div>
           </div>
         </section>
 
         {/* 2. REFERRAL LINK GENERATOR & SUCCESS STATE */}
-        <section ref={generatorRef} id="link-generator" className="py-12 sm:py-16 scroll-mt-20">
+        <motion.section
+          {...fadeUp}
+          ref={generatorRef}
+          id="link-generator"
+          className="py-14 sm:py-18 scroll-mt-20"
+        >
           <div className="wrap">
             <div className="mx-auto max-w-2xl">
               {!generatedReferral ? (
-                <div className="rounded-2xl border border-line bg-paper p-6 shadow-md sm:p-8">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <span className="inline-block rounded-md bg-primary-subtle px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
-                        Schritt 1
-                      </span>
-                      <h2 className="mt-2 font-heading text-2xl font-extrabold text-ink sm:text-3xl">
-                        Dein persönlicher Empfehlungslink
-                      </h2>
-                      <p className="mt-2 text-sm leading-relaxed text-ink-2 sm:text-base">
-                        Erstelle deinen eigenen Link und teile ihn mit Freunden, Bekannten oder
-                        zukünftigen MedAT-Teilnehmenden.
-                      </p>
-                    </div>
+                <div className="relative overflow-hidden rounded-2xl border border-line bg-paper p-6 shadow-lg sm:p-9">
+                  <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-primary-hover to-night" />
+
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-subtle px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
+                      <Link2 className="h-3.5 w-3.5" />
+                      Link-Generator
+                    </span>
+                    <span className="text-xs font-semibold text-ink-3">
+                      Dauert weniger als 10 Sekunden
+                    </span>
                   </div>
+
+                  <h2 className="mt-3 font-heading text-2xl font-extrabold text-ink sm:text-3xl">
+                    Dein persönlicher Empfehlungslink
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-2 sm:text-base">
+                    Erstelle deinen eigenen Link und teile ihn mit Freunden, Bekannten oder
+                    zukünftigen MedAT-Teilnehmenden.
+                  </p>
 
                   <form onSubmit={handleGenerate} className="mt-6 space-y-5">
                     {inviteRequired && (
@@ -428,7 +537,7 @@ export default function AmbassadorPage() {
                     <button
                       type="submit"
                       disabled={isGenerating || !featureEnabled}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-4 text-sm font-bold text-paper shadow-red transition-all hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-4 text-sm font-bold text-paper shadow-cta transition-all hover:bg-primary-hover active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {isGenerating ? "Empfehlungslink wird erstellt..." : "Empfehlungslink erstellen"}
                       {!isGenerating && <IconArrowRight className="h-4 w-4" />}
@@ -437,10 +546,10 @@ export default function AmbassadorPage() {
                 </div>
               ) : (
                 /* SUCCESS CARD */
-                <div className="animate-pop-in rounded-2xl border-2 border-success/40 bg-paper p-6 shadow-lg sm:p-8">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-success-subtle text-success">
-                      <Check className="h-5 w-5" />
+                <div className="animate-pop-in relative overflow-hidden rounded-2xl border-2 border-success/50 bg-paper p-6 shadow-xl sm:p-9">
+                  <div className="flex items-center gap-3.5">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-success-subtle text-success">
+                      <Check className="h-6 w-6" />
                     </div>
                     <div>
                       <h2 className="font-heading text-xl font-extrabold text-ink sm:text-2xl">
@@ -464,13 +573,13 @@ export default function AmbassadorPage() {
                       <div className="mt-1.5 break-all font-mono text-sm font-semibold text-ink sm:text-base">
                         {generatedReferral.publicUrl}
                       </div>
-                      <div className="mt-3 flex flex-wrap gap-2">
+                      <div className="mt-3.5 flex flex-wrap gap-2">
                         <button
                           type="button"
                           onClick={() =>
                             handleCopy(generatedReferral.publicUrl, "pub_url", "Empfehlungslink")
                           }
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2.5 text-xs font-bold text-paper transition-colors hover:bg-primary-hover"
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-xs font-bold text-paper shadow-red transition-colors hover:bg-primary-hover"
                         >
                           {copiedField === "pub_url" ? (
                             <Check className="h-3.5 w-3.5" />
@@ -484,7 +593,7 @@ export default function AmbassadorPage() {
                           onClick={() =>
                             handleShare(generatedReferral.publicUrl, generatedReferral.publicCode)
                           }
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-paper px-4 py-2.5 text-xs font-bold text-ink transition-colors hover:bg-paper-3"
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-paper px-4 py-2.5 text-xs font-bold text-ink transition-colors hover:bg-paper-3"
                         >
                           <Share2 className="h-3.5 w-3.5" />
                           Link teilen
@@ -509,7 +618,7 @@ export default function AmbassadorPage() {
                               "Empfehlungscode"
                             )
                           }
-                          className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-line bg-paper px-3 py-2 text-xs font-semibold text-ink transition-colors hover:bg-paper-3"
+                          className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-line bg-paper px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-paper-3"
                         >
                           {copiedField === "pub_code" ? (
                             <Check className="h-3.5 w-3.5 text-success" />
@@ -520,12 +629,12 @@ export default function AmbassadorPage() {
                         </button>
                       </div>
 
-                      <div className="rounded-xl border border-warning/50 bg-warning-subtle/60 p-4">
-                        <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-ink">
-                          <Lock className="h-3.5 w-3.5 text-warning" />
+                      <div className="rounded-xl border border-night/20 bg-night p-4 text-paper">
+                        <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-warning">
+                          <Lock className="h-3.5 w-3.5" />
                           Private Zugangs-ID (Geheim!)
                         </div>
-                        <div className="mt-1.5 break-all font-mono text-sm font-bold text-ink">
+                        <div className="mt-1.5 break-all font-mono text-sm font-bold text-paper">
                           {generatedReferral.privateAccessId}
                         </div>
                         <button
@@ -537,10 +646,10 @@ export default function AmbassadorPage() {
                               "Private Zugangs-ID"
                             )
                           }
-                          className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-ink px-3 py-2 text-xs font-bold text-paper transition-opacity hover:opacity-90"
+                          className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-paper px-3.5 py-2 text-xs font-bold text-ink transition-opacity hover:opacity-90"
                         >
                           {copiedField === "priv_id" ? (
-                            <Check className="h-3.5 w-3.5" />
+                            <Check className="h-3.5 w-3.5 text-success" />
                           ) : (
                             <Copy className="h-3.5 w-3.5" />
                           )}
@@ -574,22 +683,24 @@ export default function AmbassadorPage() {
               )}
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* 3. REFERRAL STATISTICS LOOKUP & INTERFACE */}
-        <section
+        <motion.section
+          {...fadeUp}
           ref={lookupRef}
           id="stats-lookup"
-          className="border-y border-line bg-paper-2 py-12 sm:py-16 scroll-mt-20"
+          className="border-y border-line bg-paper-2 py-14 sm:py-18 scroll-mt-20"
         >
           <div className="wrap">
-            <div className="mx-auto max-w-4xl">
+            <div className="mx-auto max-w-5xl">
               {/* Lookup Card */}
-              <div className="mx-auto max-w-2xl rounded-2xl border border-line bg-paper p-6 shadow-md sm:p-8">
-                <span className="inline-block rounded-md bg-paper-3 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-ink-2 border border-line">
+              <div className="mx-auto max-w-2xl rounded-2xl border border-line bg-paper p-6 shadow-lg sm:p-9">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper-3 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ink-2">
+                  <KeyRound className="h-3.5 w-3.5 text-primary" />
                   Statistik-Abfrage
                 </span>
-                <h2 className="mt-2 font-heading text-2xl font-extrabold text-ink sm:text-3xl">
+                <h2 className="mt-3 font-heading text-2xl font-extrabold text-ink sm:text-3xl">
                   Meine Empfehlungen
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-ink-2 sm:text-base">
@@ -597,7 +708,7 @@ export default function AmbassadorPage() {
                   einzusehen.
                 </p>
 
-                <form onSubmit={handleLookup} className="mt-5 space-y-4">
+                <form onSubmit={handleLookup} className="mt-6 space-y-4">
                   <div className="relative">
                     <input
                       type={showPrivateInput ? "text" : "password"}
@@ -631,7 +742,7 @@ export default function AmbassadorPage() {
                   <button
                     type="submit"
                     disabled={isLookingUp || !featureEnabled}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-6 py-3.5 text-sm font-bold text-paper transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-night px-6 py-4 text-sm font-bold text-paper transition-all hover:bg-night-2 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {isLookingUp ? "Statistik wird geladen..." : "Statistik anzeigen"}
                   </button>
@@ -642,7 +753,7 @@ export default function AmbassadorPage() {
               {stats && (
                 <div className="mt-8 space-y-6 animate-fade-up">
                   {/* Top Bar with Personal Public Link + Refresh + Close */}
-                  <div className="flex flex-col gap-4 rounded-2xl border border-line bg-paper p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex flex-col gap-4 rounded-2xl border border-line bg-paper p-5 shadow-md sm:flex-row sm:items-center sm:justify-between">
                     <div className="min-w-0">
                       <div className="text-[11px] font-bold uppercase tracking-wider text-ink-3">
                         Dein öffentlicher Empfehlungslink ({stats.referral.publicCode})
@@ -658,7 +769,7 @@ export default function AmbassadorPage() {
                         onClick={() =>
                           handleCopy(stats.referral.publicUrl, "stats_url", "Empfehlungslink")
                         }
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-paper px-3 py-2 text-xs font-semibold text-ink hover:bg-paper-2"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-paper px-3.5 py-2 text-xs font-semibold text-ink hover:bg-paper-2"
                       >
                         <Copy className="h-3.5 w-3.5" />
                         Kopieren
@@ -668,7 +779,7 @@ export default function AmbassadorPage() {
                         onClick={() =>
                           handleShare(stats.referral.publicUrl, stats.referral.publicCode)
                         }
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-paper px-3 py-2 text-xs font-semibold text-ink hover:bg-paper-2"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-paper px-3.5 py-2 text-xs font-semibold text-ink hover:bg-paper-2"
                       >
                         <Share2 className="h-3.5 w-3.5" />
                         Teilen
@@ -677,7 +788,7 @@ export default function AmbassadorPage() {
                         type="button"
                         onClick={handleRefreshStats}
                         disabled={isRefreshing}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-paper px-3 py-2 text-xs font-semibold text-ink hover:bg-paper-2 disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-paper px-3.5 py-2 text-xs font-semibold text-ink hover:bg-paper-2 disabled:opacity-50"
                       >
                         <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin" : ""}`} />
                         Aktualisieren
@@ -685,7 +796,7 @@ export default function AmbassadorPage() {
                       <button
                         type="button"
                         onClick={handleCloseStats}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-primary/20 bg-primary-subtle px-3 py-2 text-xs font-semibold text-primary hover:bg-primary/10"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-primary/20 bg-primary-subtle px-3.5 py-2 text-xs font-semibold text-primary hover:bg-primary/10"
                       >
                         <LogOut className="h-3.5 w-3.5" />
                         Schließen
@@ -713,11 +824,15 @@ export default function AmbassadorPage() {
                     ].map((kpi) => (
                       <div
                         key={kpi.label}
-                        className="rounded-xl border border-line bg-paper p-4 shadow-sm"
+                        className={`rounded-xl border p-4 shadow-sm ${
+                          kpi.accent
+                            ? "border-primary/30 bg-primary-subtle/50"
+                            : "border-line bg-paper"
+                        }`}
                       >
                         <div className="text-[11px] font-semibold text-ink-3">{kpi.label}</div>
                         <div
-                          className={`mt-1.5 font-heading text-lg font-extrabold sm:text-xl ${
+                          className={`mt-1.5 font-heading text-lg font-extrabold tabular-nums sm:text-xl ${
                             kpi.accent ? "text-primary" : "text-ink"
                           }`}
                         >
@@ -737,11 +852,14 @@ export default function AmbassadorPage() {
                             Aktivität der letzten 14 Tage
                           </h3>
                         </div>
-                        <span className="text-xs text-ink-3">Klicks & Käufe</span>
+                        <span className="text-xs text-ink-3">Klicks &amp; Käufe</span>
                       </div>
                       <div className="h-48 w-full">
                         <ResponsiveContainer width="100%" height="100%">
-                          <AreaChart data={stats.activity} margin={{ top: 5, right: 8, left: -24, bottom: 0 }}>
+                          <AreaChart
+                            data={stats.activity}
+                            margin={{ top: 5, right: 8, left: -24, bottom: 0 }}
+                          >
                             <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                             <XAxis
                               dataKey="date"
@@ -824,7 +942,7 @@ export default function AmbassadorPage() {
                                       {row.status}
                                     </span>
                                   </td>
-                                  <td className="py-3 text-right font-semibold text-ink">
+                                  <td className="py-3 text-right font-semibold tabular-nums text-ink">
                                     {formatEurMinor(row.amountMinor)}
                                   </td>
                                 </tr>
@@ -860,7 +978,7 @@ export default function AmbassadorPage() {
                                 >
                                   {row.status}
                                 </span>
-                                <span className="text-sm font-bold text-ink">
+                                <span className="text-sm font-bold tabular-nums text-ink">
                                   {formatEurMinor(row.amountMinor)}
                                 </span>
                               </div>
@@ -874,102 +992,124 @@ export default function AmbassadorPage() {
               )}
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* 4. EARNINGS CALCULATOR */}
-        <section id="earnings-calculator" className="py-12 sm:py-16">
+        <motion.section {...fadeUp} id="earnings-calculator" className="py-14 sm:py-18">
           <div className="wrap">
-            <div className="mx-auto max-w-2xl rounded-2xl border border-line bg-paper p-6 shadow-md sm:p-8">
-              <span className="inline-block rounded-md bg-primary-subtle px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
-                Provisionsrechner
-              </span>
-              <h2 className="mt-2 font-heading text-2xl font-extrabold text-ink sm:text-3xl">
-                Was kannst du verdienen?
-              </h2>
-              <p className="mt-2 text-sm text-ink-2">
-                Wähle die Anzahl qualifizierter Käufe über deinen Empfehlungslink (8,00 € pro Kauf):
-              </p>
+            <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-line bg-paper shadow-lg lg:grid lg:grid-cols-[1.2fr_0.8fr]">
+              {/* Left: Interactive Controls */}
+              <div className="p-6 sm:p-9">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-subtle px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
+                  <TrendingUp className="h-3.5 w-3.5" />
+                  Provisionsrechner
+                </span>
+                <h2 className="mt-3 font-heading text-2xl font-extrabold text-ink sm:text-3xl">
+                  Was kannst du verdienen?
+                </h2>
+                <p className="mt-2 text-sm text-ink-2">
+                  Wähle die Anzahl qualifizierter Käufe über deinen Empfehlungslink (8,00 € pro
+                  Kauf):
+                </p>
 
-              <div className="mt-6 space-y-5">
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <label htmlFor="calc-purchases-input" className="text-sm font-bold text-ink">
-                    Erfolgreiche Käufe:
-                  </label>
-                  <div className="flex items-center gap-3">
-                    <input
-                      id="calc-purchases-input"
-                      type="number"
-                      min={0}
-                      max={1000}
-                      value={calcPurchases}
-                      onChange={(e) =>
-                        setCalcPurchases(Math.max(0, Math.min(1000, Number(e.target.value) || 0)))
-                      }
-                      className="w-24 rounded-xl border border-line bg-paper-2 px-3 py-2 text-center font-heading text-base font-bold text-ink outline-none focus:border-primary"
-                    />
-                    <span className="text-xs font-medium text-ink-3">Käufe × 8,00 €</span>
+                <div className="mt-6 space-y-5">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <label htmlFor="calc-purchases-input" className="text-sm font-bold text-ink">
+                      Erfolgreiche Käufe:
+                    </label>
+                    <div className="flex items-center gap-3">
+                      <input
+                        id="calc-purchases-input"
+                        type="number"
+                        min={0}
+                        max={1000}
+                        value={calcPurchases}
+                        onChange={(e) =>
+                          setCalcPurchases(Math.max(0, Math.min(1000, Number(e.target.value) || 0)))
+                        }
+                        className="w-24 rounded-xl border border-line bg-paper-2 px-3 py-2 text-center font-heading text-base font-bold tabular-nums text-ink outline-none focus:border-primary"
+                      />
+                      <span className="text-xs font-medium text-ink-3">Käufe × 8,00 €</span>
+                    </div>
+                  </div>
+
+                  <input
+                    type="range"
+                    min={0}
+                    max={500}
+                    step={1}
+                    value={Math.min(500, calcPurchases)}
+                    onChange={(e) => setCalcPurchases(Number(e.target.value))}
+                    aria-label="Anzahl erfolgreicher Käufe"
+                    className="w-full accent-primary cursor-pointer"
+                  />
+
+                  <div className="flex flex-wrap gap-2">
+                    {CALC_PRESETS.map((preset) => (
+                      <button
+                        key={preset}
+                        type="button"
+                        onClick={() => setCalcPurchases(preset)}
+                        className={`rounded-xl border px-3.5 py-2 text-xs font-bold transition-all ${
+                          calcPurchases === preset
+                            ? "border-primary bg-primary text-paper shadow-red"
+                            : "border-line bg-paper-2 text-ink-2 hover:border-line-2 hover:text-ink"
+                        }`}
+                      >
+                        {preset} {preset === 1 ? "Kauf" : "Käufe"}
+                      </button>
+                    ))}
                   </div>
                 </div>
+              </div>
 
-                <input
-                  type="range"
-                  min={0}
-                  max={500}
-                  step={1}
-                  value={Math.min(500, calcPurchases)}
-                  onChange={(e) => setCalcPurchases(Number(e.target.value))}
-                  aria-label="Anzahl erfolgreicher Käufe"
-                  className="w-full accent-primary cursor-pointer"
-                />
-
-                <div className="flex flex-wrap gap-2">
-                  {CALC_PRESETS.map((preset) => (
-                    <button
-                      key={preset}
-                      type="button"
-                      onClick={() => setCalcPurchases(preset)}
-                      className={`rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors ${
-                        calcPurchases === preset
-                          ? "border-primary bg-primary-subtle text-primary"
-                          : "border-line bg-paper-2 text-ink-2 hover:text-ink"
-                      }`}
-                    >
-                      {preset} {preset === 1 ? "Kauf" : "Käufe"}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="rounded-xl border border-primary/20 bg-primary-subtle/50 p-5 text-center">
-                  <div className="text-xs font-bold uppercase tracking-wider text-ink-2">
+              {/* Right: High-Contrast Dark Result Panel */}
+              <div className="flex flex-col justify-between bg-night p-6 text-paper sm:p-9">
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-paper/60">
                     Geschätzte Provision
                   </div>
-                  <div className="mt-1 font-heading text-3xl font-extrabold text-primary sm:text-4xl">
+                  <div className="mt-2 font-heading text-4xl font-extrabold tabular-nums text-paper sm:text-5xl">
                     {formatEurMinor(estimatedEarningsMinor)}
                   </div>
-                  <p className="mt-2 text-xs text-ink-3">
-                    Beispielrechnung ohne Einkommensgarantie. Maßgeblich sind ausschließlich
-                    tatsächlich abgeschlossene, qualifizierte Käufe.
-                  </p>
+                  <div className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-paper/10 px-3 py-1.5 text-xs font-semibold text-paper/90">
+                    <span className="tabular-nums">{calcPurchases}</span> qualifizierte Käufe × 8,00 €
+                  </div>
+                </div>
+
+                <div className="mt-8 border-t border-paper/10 pt-4 text-xs leading-relaxed text-paper/65">
+                  Beispielrechnung ohne Einkommensgarantie. Maßgeblich sind ausschließlich tatsächlich
+                  abgeschlossene, qualifizierte Erstkäufe über deinen Empfehlungslink.
                 </div>
               </div>
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* 5. FREQUENTLY ASKED QUESTIONS */}
-        <section id="faq" className="border-t border-line bg-paper-2 py-12 sm:py-16">
+        <motion.section
+          {...fadeUp}
+          id="faq"
+          className="border-t border-line bg-paper-2 py-14 sm:py-18"
+        >
           <div className="wrap">
             <div className="mx-auto max-w-2xl">
-              <h2 className="text-center font-heading text-2xl font-extrabold text-ink sm:text-3xl">
-                Häufige Fragen zum Ambassador-Programm
-              </h2>
+              <div className="text-center">
+                <span className="inline-block rounded-full border border-line bg-paper px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ink-3">
+                  FAQ
+                </span>
+                <h2 className="mt-3 font-heading text-2xl font-extrabold text-ink sm:text-3xl">
+                  Häufige Fragen zum Ambassador-Programm
+                </h2>
+              </div>
+
               <div className="mt-8 space-y-3">
                 {AMBASSADOR_FAQS.map((item, idx) => {
                   const isOpen = openFaq === idx;
                   return (
                     <div
                       key={item.q}
-                      className="rounded-xl border border-line bg-paper overflow-hidden"
+                      className="rounded-xl border border-line bg-paper shadow-sm overflow-hidden transition-shadow hover:shadow-md"
                     >
                       <button
                         type="button"
@@ -980,7 +1120,7 @@ export default function AmbassadorPage() {
                         <span>{item.q}</span>
                         <IconChevron
                           className={`h-4 w-4 shrink-0 text-ink-3 transition-transform duration-200 ${
-                            isOpen ? "rotate-180" : ""
+                            isOpen ? "rotate-180 text-primary" : ""
                           }`}
                         />
                       </button>
@@ -995,7 +1135,7 @@ export default function AmbassadorPage() {
               </div>
             </div>
           </div>
-        </section>
+        </motion.section>
       </main>
 
       <Footer />
