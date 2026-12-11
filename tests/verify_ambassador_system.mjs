@@ -16,12 +16,7 @@ import {
   lookupAmbassadorByPrivateId,
   resetRateLimitsForTest,
 } from "../api/_lib/ambassador.js";
-import generateHandler from "../api/ambassador/generate.js";
-import lookupHandler from "../api/ambassador/lookup.js";
-import statsHandler from "../api/ambassador/stats.js";
-import logoutHandler from "../api/ambassador/logout.js";
-import trackHandler from "../api/ambassador/track.js";
-import adminHandler from "../api/ambassador/admin.js";
+import ambassadorHandler from "../api/ambassador.js";
 import { processPaddleWebhookEvent } from "../api/paddle-webhook.js";
 
 // ============================================================
@@ -257,7 +252,7 @@ async function runTests() {
   process.env.AMBASSADOR_ENABLED = "false";
   {
     const res = makeMockRes();
-    await generateHandler({ method: "POST", headers: {}, body: { termsAccepted: true } }, res);
+    await ambassadorHandler({ method: "POST", url: "/api/ambassador/generate", headers: {}, body: { termsAccepted: true } }, res);
     assert.equal(res.statusCode, 503, "Disabled feature must return 503 on generate");
     console.log("✔ 1. Feature flag disabled-by-default verified (503 when disabled)");
   }
@@ -449,32 +444,32 @@ async function runTests() {
   for (let i = 0; i < 10; i++) {
     const r = makeMockRes();
     // Will fail at getSupabaseAdminClient if env not set, or return 401; let's test rate limit trigger on 11th
-    await lookupHandler({ method: "POST", headers: { "x-forwarded-for": "1.2.3.4" }, body: { privateAccessId: "invalid" } }, r);
+    await ambassadorHandler({ method: "POST", url: "/api/ambassador/lookup", headers: { "x-forwarded-for": "1.2.3.4" }, body: { privateAccessId: "invalid" } }, r);
   }
   const rlRes = makeMockRes();
-  await lookupHandler({ method: "POST", headers: { "x-forwarded-for": "1.2.3.4" }, body: { privateAccessId: "invalid" } }, rlRes);
+  await ambassadorHandler({ method: "POST", url: "/api/ambassador/lookup", headers: { "x-forwarded-for": "1.2.3.4" }, body: { privateAccessId: "invalid" } }, rlRes);
   assert.equal(rlRes.statusCode, 429, "11th lookup attempt from same IP must be rate-limited (429)");
 
   // Admin auth guard
   const unauthAdmin = makeMockRes();
-  await adminHandler({ method: "GET", headers: {} }, unauthAdmin);
+  await ambassadorHandler({ method: "GET", url: "/api/ambassador/admin", headers: {} }, unauthAdmin);
   assert.equal(unauthAdmin.statusCode, 401, "Admin endpoint must reject unauthorized requests");
 
   // Logout clears cookie
   const logoutRes = makeMockRes();
-  await logoutHandler({ method: "POST", headers: {} }, logoutRes);
+  await ambassadorHandler({ method: "POST", url: "/api/ambassador/logout", headers: {} }, logoutRes);
   assert.equal(logoutRes.statusCode, 200);
   assert.ok(logoutRes.headers["set-cookie"]?.includes("Max-Age=0"), "Logout must clear session cookie");
 
   // Stats without cookie -> 401
   const statsNoCookie = makeMockRes();
-  await statsHandler({ method: "GET", headers: {} }, statsNoCookie);
+  await ambassadorHandler({ method: "GET", url: "/api/ambassador/stats", headers: {} }, statsNoCookie);
   assert.equal(statsNoCookie.statusCode, 401);
 
   // Track disabled -> graceful 200
   process.env.AMBASSADOR_ENABLED = "false";
   const trackDisabled = makeMockRes();
-  await trackHandler({ method: "POST", headers: {}, body: { action: "click", code: "MP1234" } }, trackDisabled);
+  await ambassadorHandler({ method: "POST", url: "/api/ambassador/track", headers: {}, body: { action: "click", code: "MP1234" } }, trackDisabled);
   assert.equal(trackDisabled.statusCode, 200);
 
   console.log("✔ 7. Rate limiting (429), admin auth (401), session cookie & logout verified");

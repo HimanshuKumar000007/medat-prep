@@ -68,6 +68,10 @@
       "destination": "/api/robots"
     },
     {
+      "source": "/api/ambassador/(.*)",
+      "destination": "/api/ambassador?action=$1"
+    },
+    {
       "source": "/api/(.*)",
       "destination": "/api/$1"
     },
