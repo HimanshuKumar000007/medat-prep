@@ -11,6 +11,11 @@
 
 import crypto from "crypto";
 import { createClient } from "@supabase/supabase-js";
+import {
+  processReferralPaymentCommission,
+  processReferralRefundAdjustment,
+  recordReferralProcessingFailure,
+} from "./_lib/ambassador.js";
 
 // Helper to resolve environment variables across Vercel / Vite
 function getEnv(name, fallback = "") {
@@ -285,6 +290,38 @@ export async function processPaddleWebhookEvent(eventPayload, supabaseClient) {
           console.info(`[Paddle Webhook] Successfully granted Premium entitlement to user ${resolvedUserId}`);
         }
       }
+
+      // Isolated Ambassador Commission Hook (non-blocking for payment fulfilment)
+      try {
+        const rawAmountMinor = Number(
+          data.details?.totals?.total || data.payments?.[0]?.amount || Math.round(normalizedAmount * 100) || 0
+        );
+        const isTestTx =
+          customData.environment === "sandbox" ||
+          data.origin === "sandbox" ||
+          PADDLE_ENV === "sandbox";
+        await processReferralPaymentCommission({
+          supabase: supabaseClient,
+          orderId: txId,
+          customerUserId: resolvedUserId,
+          paymentReference: data.payments?.[0]?.payment_method_id || txId,
+          status,
+          amountMinor: Number.isFinite(rawAmountMinor) ? rawAmountMinor : 0,
+          currency,
+          environment: customData.environment || PADDLE_ENV,
+          isTestTransaction: isTestTx,
+          customData,
+        });
+      } catch (ambErr) {
+        console.warn("[Paddle Webhook] Non-fatal ambassador commission error:", ambErr?.message);
+        await recordReferralProcessingFailure(supabaseClient, {
+          orderId: txId,
+          customerUserId: resolvedUserId,
+          eventType,
+          errorMessage: ambErr?.message,
+          payload: { eventId, txId },
+        });
+      }
     }
   }
 
@@ -368,6 +405,39 @@ export async function processPaddleWebhookEvent(eventPayload, supabaseClient) {
       console.info(
         `[Paddle Webhook] Updated user profile ${resolvedUserId}: is_pro=${isPro}, tier=${subscriptionTier}, status=${subStatus}`
       );
+    }
+  }
+
+  // C. REFUNDS / CHARGEBACKS: adjustment.created / adjustment.updated / transaction.refunded
+  if (
+    eventType === "adjustment.created" ||
+    eventType === "adjustment.updated" ||
+    eventType === "transaction.refunded"
+  ) {
+    try {
+      const action = String(data.action || (eventType === "transaction.refunded" ? "refund" : "")).toLowerCase();
+      const adjStatus = String(data.status || "").toLowerCase();
+      const isRefundOrChargeback = action === "refund" || action === "chargeback" || eventType === "transaction.refunded";
+      const isApprovedOrDone = !adjStatus || adjStatus === "approved" || adjStatus === "completed" || adjStatus === "refunded";
+      const targetOrderId = data.transaction_id || (eventType === "transaction.refunded" ? data.id : null);
+
+      if (isRefundOrChargeback && isApprovedOrDone && targetOrderId) {
+        await processReferralRefundAdjustment({
+          supabase: supabaseClient,
+          orderId: targetOrderId,
+          adjustmentId: data.id || eventId,
+          reason: action || "refund",
+        });
+      }
+    } catch (adjErr) {
+      console.warn("[Paddle Webhook] Non-fatal ambassador refund adjustment error:", adjErr?.message);
+      await recordReferralProcessingFailure(supabaseClient, {
+        orderId: data.transaction_id || data.id || eventId,
+        customerUserId: resolvedUserId,
+        eventType,
+        errorMessage: adjErr?.message,
+        payload: { eventId },
+      });
     }
   }
 

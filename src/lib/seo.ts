@@ -42,6 +42,13 @@ export const ROUTE_SEO_MAP: Record<string, RouteMeta> = {
     keywords: "MedAT Rechner, MedAT-H Rechner, MedAT-Z Rechner, MedAT Gesamtwert berechnen, MedAT Punkteverteilung, MedAT Grenzrang",
     ogType: "website",
   },
+  "/ambassador": {
+    title: "MedAT Prep Ambassador – Empfehlungen teilen und verdienen",
+    description: "Erstelle deinen persönlichen MedAT Prep Empfehlungslink und erhalte 8 € pro qualifiziertem Kauf. Verfolge deine Empfehlungen und Provisionen einfach online.",
+    canonical: "https://medatprep.at/ambassador",
+    keywords: "MedAT Prep Ambassador, MedAT Empfehlungsprogramm, MedAT weiterempfehlen",
+    ogType: "website",
+  },
   "/medat-vorbereitung": {
     title: "MedAT Vorbereitung 2027: Lernplan & Tipps | MedAT Prep",
     description: "Kompletter Leitfaden für die MedAT 2027 Vorbereitung: BMS, KFF, 16-Wochen-Lernplan, Quoten und Strategien für Wien, Graz, Innsbruck und Linz.",

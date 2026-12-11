@@ -33,6 +33,8 @@ import ResetPasswordPage from "./pages/ResetPasswordPage";
 import MedATTelegramPage from "./pages/MedATTelegramPage";
 import MedATRechnerPage from "./pages/MedATRechnerPage";
 import EinstufungstestPage from "./pages/EinstufungstestPage";
+import AmbassadorPage from "./pages/AmbassadorPage";
+import { captureReferralFromUrl } from "./lib/ambassador";
 import { PracticeProvider, usePractice } from "./dashboard/practiceContext";
 import { isUserLoggedIn, track } from "./lib/core";
 import { LangBanner, LangProvider } from "./lib/i18n";
@@ -149,6 +151,16 @@ function ScrollManager() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+  return null;
+}
+
+function ReferralAttributionManager() {
+  const { search } = useLocation();
+  useEffect(() => {
+    if (search.includes("ref=")) {
+      void captureReferralFromUrl();
+    }
+  }, [search]);
   return null;
 }
 
@@ -300,6 +312,7 @@ export default function App() {
       <PracticeProvider>
         <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
           <ScrollManager />
+          <ReferralAttributionManager />
           <HashUrlCompatManager />
           <AuthRedirectManager />
           <RouteSeoManager />
@@ -307,6 +320,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Homepage />} />
             <Route path="/einstufungstest" element={<EinstufungstestPage />} />
+            <Route path="/ambassador" element={<AmbassadorPage />} />
             <Route path="/medat-rechner" element={<MedATRechnerPage />} />
             <Route path="/medat-punkte-rechner" element={<Navigate to="/medat-rechner" replace />} />
             <Route path="/rechner" element={<Navigate to="/medat-rechner" replace />} />

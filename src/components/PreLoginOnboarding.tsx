@@ -18,6 +18,7 @@ import { getViennaDateString } from "../lib/dateService";
 import { dataOrchestrator } from "../orchestrator";
 import { sanitizeUserProfile } from "../lib/profileUtils";
 import { identifyUser, trackEvent } from "../lib/mixpanel";
+import { attributeReferralOnRegistration } from "../lib/ambassador";
 
 const CURRENT_YEAR = new Date().getFullYear();
 const NEXT_YEAR = CURRENT_YEAR + 1;
@@ -382,6 +383,8 @@ export default function PreLoginOnboarding() {
             exam_type: profileData.examType,
             target_university: profileData.targetUniversity,
           });
+          // Non-blocking referral attribution on new registration
+          void attributeReferralOnRegistration(newUid);
         }
 
         // Genuine new registration: persist initial profile

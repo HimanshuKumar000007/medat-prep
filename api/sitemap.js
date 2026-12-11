@@ -155,16 +155,26 @@ const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
 </urlset>
 `;
 
+function getSitemapXml() {
+  return process.env.AMBASSADOR_ENABLED === "true"
+    ? SITEMAP_XML.replace(
+        "</urlset>",
+        `  <!-- Ambassador Program -->\n  <url>\n    <loc>https://medatprep.at/ambassador</loc>\n    <lastmod>2026-12-11</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n\n</urlset>`
+      )
+    : SITEMAP_XML;
+}
+
 export default function handler(req, res) {
+  const xml = getSitemapXml();
   if (res && res.setHeader) {
     res.setHeader("Content-Type", "application/xml; charset=utf-8");
     res.setHeader("Cache-Control", "public, max-age=3600, s-maxage=86400");
     res.statusCode = 200;
-    res.end(SITEMAP_XML);
+    res.end(xml);
     return;
   }
 
-  return new Response(SITEMAP_XML, {
+  return new Response(xml, {
     status: 200,
     headers: {
       "Content-Type": "application/xml; charset=utf-8",

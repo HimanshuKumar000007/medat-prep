@@ -8,6 +8,7 @@
 
 import { initializePaddle, type Paddle } from "@paddle/paddle-js";
 import { supabase } from "./supabase";
+import { getStoredReferralCode, isSelfReferralCode } from "./ambassador";
 
 let paddlePromise: Promise<Paddle | undefined> | null = null;
 let paddleInstance: Paddle | null = null;
@@ -198,6 +199,14 @@ export async function openCheckout({
 
   if (resolvedEmail) {
     finalCustomData.email = resolvedEmail;
+  }
+
+  const refCode = getStoredReferralCode();
+  if (refCode) {
+    finalCustomData.ref_code = refCode;
+    if (isSelfReferralCode(refCode)) {
+      finalCustomData.self_referral = "true";
+    }
   }
 
   // successUrl must NOT contain a hash fragment (Paddle rejects it).
